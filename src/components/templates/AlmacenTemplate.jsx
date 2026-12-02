@@ -1,7 +1,6 @@
 import styled from "styled-components";
 import {
   Btnsave,
-  Title,
   Buscador,
   useProductosStore,
   TablaProductos,
@@ -9,6 +8,10 @@ import {
   useUsuariosStore,
 } from "../../index";
 import { v } from "../../styles/variables";
+import { EncabezadoPagina } from "../moleculas/EncabezadoPagina";
+import { pageLayout } from "../../styles/pageLayout";
+import { FaWarehouse, FaPlus } from "react-icons/fa6";
+import { FiDownload, FiUpload } from "react-icons/fi";
 import { useState } from "react";
 import { ModalFiltros } from "../moleculas/ModalFiltros";
 import { CargarProductosExcel } from "../moleculas/CargarProductosExcel";
@@ -85,13 +88,11 @@ export function AlmacenTemplate() {
         filtrosActivos={filtros}
       />
 
-      <Title className="titulo" $colortexto="#9291A5">
-        <img src={v.emojiAlmacen} alt="" /> ALMACEN
-      </Title>
+      <EncabezadoPagina icono={FaWarehouse} titulo="Almacén" />
 
       <section className="main">
         <section className="header">
-          <div className="search-container">
+          <div className="toolbar-busqueda">
             <FilterButton
               onClick={() => setOpenFiltros(true)}
               $hasFilters={filtros.marca !== ""}
@@ -103,31 +104,30 @@ export function AlmacenTemplate() {
           </div>
 
           {!esEncargado && (
-            <>
+            <div className="toolbar-acciones">
               <Btnsave
                 funcion={() => setOpenExportarExcel(true)}
-                bgcolor="#f59e0b" 
+                variant="secondary"
+                type="button"
                 titulo="Exportar Excel"
-                icono={<v.iconoagregar />} 
-                color="#fff"
+                icono={<FiDownload />}
               />
 
               <Btnsave
                 funcion={() => setOpenCargarExcel(true)}
-                bgcolor="#10b981" 
+                variant="secondary"
+                type="button"
                 titulo="Cargar Excel"
-                icono={<v.iconoagregar />} 
-                color="#fff"
+                icono={<FiUpload />}
               />
 
               <Btnsave
                 funcion={nuevoRegistro}
-                bgcolor={v.colorBotones}
+                type="button"
                 titulo="Nuevo Producto"
-                icono={<v.iconoagregar />}
-                color="#fff"
+                icono={<FaPlus />}
               />
-            </>
+            </div>
           )}
         </section>
         <TablaProductos
@@ -142,59 +142,25 @@ export function AlmacenTemplate() {
 }
 
 const Container = styled.div`
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  padding: 0px 30px 0 0;
-
-  .titulo {
-    top: 0;
-    left: 0;
-    max-height: 5vh;
-  }
-
-  .main {
-    max-height: 90vh;
-    border-radius: 8px;
-    background-color: ${({ theme }) => theme.bgtotal};
-    max-height: 100%;
-    box-shadow: -4px 0px 4px -2px rgba(0, 0, 0, 0.25),
-      2px 2px 4px 0px rgba(0, 0, 0, 0.25);
-    overflow: hidden;
-
-    .header {
-      grid-area: area2;
-      background-color: ${({ theme }) => theme.bgtotalFuerte};
-      display: flex;
-      justify-content: space-between;
-      border-radius: 5px 5px 0 0;
-      padding: 15px 20px;
-      height: 10vh;
-      box-sizing: border-box;
-
-      .search-container {
-        display: flex;
-        gap: 10px;
-      }
-    }
-  }
+  ${pageLayout}
 `;
 
 const FilterButton = styled.button`
   background: ${(props) =>
-    props.$hasFilters ? v.colorBotones || "#3b82f6" : "white"};
+    props.$hasFilters ? v.colorBotones : props.theme.bgtotal};
   color: ${(props) => (props.$hasFilters ? "white" : "#6b7280")};
-  border: 2px solid #e5e5e5;
-  border-radius: 8px;
-  padding: 10px 12px;
+  border: 1px solid ${({ theme }) => theme.color2};
+  border-radius: 10px;
+  padding: 0;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
   transition: all 0.2s;
-  height: 40px;
-  width: 40px;
+  flex: none;
+  height: 42px;
+  width: 42px;
 
   &:hover {
     background: ${(props) =>

@@ -1,6 +1,8 @@
 import styled from "styled-components";
-import { Btnsave, Title, Buscador, TablaProductosVenta } from "../../index";
-import { v } from "../../styles/variables";
+import { Btnsave, Buscador, TablaProductosVenta } from "../../index";
+import { EncabezadoPagina } from "../moleculas/EncabezadoPagina";
+import { pageLayout } from "../../styles/pageLayout";
+import { FaClipboardList, FaUserPlus } from "react-icons/fa6";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { AsignarResponsable } from "../organismos/formularios/AsignarResponsable";
@@ -93,26 +95,25 @@ export function ProductosVentaTemplate({
         />
       )}
 
-      <Title className="titulo" $colortexto="#9291A5">
-        {showBackButton && (
-          <span onClick={() => navigate(backRoute)} className="back-button">
-            <v.felchaizquierdalarga />{" "}
-          </span>
-        )}
-        <img src={v.emojiAlmacen} alt="" /> PRODUCTOS
-      </Title>
+      <EncabezadoPagina
+        icono={FaClipboardList}
+        titulo="Productos del pedido"
+        subtitulo={codigoVenta ? `Pedido ${codigoVenta}` : undefined}
+        onVolver={showBackButton ? () => navigate(backRoute) : undefined}
+      />
 
       <section className="main">
         <section className="header">
-          <Buscador />
+          <div className="toolbar-busqueda">
+            <Buscador />
+          </div>
           {estadoVenta !== "Devolucion" && (
-            <div className="header-buttons">
+            <div className="toolbar-acciones">
               <Btnsave
                 funcion={nuevoRegistro}
-                bgcolor={v.colorBotones}
+                type="button"
                 titulo="Asignar Equipo"
-                icono={<v.iconoagregar />}
-                color="#fff"
+                icono={<FaUserPlus />}
               />
             </div>
           )}
@@ -162,116 +163,45 @@ export function ProductosVentaTemplate({
 }
 
 const Container = styled.div`
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  padding: 0px 30px 0 0;
+  ${pageLayout}
 
-  .titulo {
-    top: 0;
-    left: 0;
-    max-height: 5vh;
-    .back-button {
-      cursor: pointer;
+  .equipo-info {
+    padding: 10px 16px;
+    border-bottom: 1px solid ${({ theme }) => theme.color2};
+    font-size: 14px;
+
+    &.disabled {
+      opacity: 0.6;
+      pointer-events: none;
     }
-  }
 
-  .main {
-    max-height: 90vh;
-    border-radius: 8px;
-    background-color: ${({ theme }) => theme.bgtotal};
-    max-height: 100%;
-    box-shadow: -4px 0px 4px -2px rgba(0, 0, 0, 0.25),
-      2px 2px 4px 0px rgba(0, 0, 0, 0.25);
-    overflow: hidden;
-
-    .header {
-      grid-area: area2;
-      background-color: ${({ theme }) => theme.bgtotalFuerte};
+    .equipo-content {
       display: flex;
-      justify-content: space-between;
-      border-radius: 5px 5px 0 0;
-      padding: 15px 20px;
-      height: 10vh;
-      box-sizing: border-box;
-
-      .header-buttons {
-        display: flex;
-        gap: 10px;
-      }
+      flex-wrap: wrap;
+      gap: 6px 32px;
     }
-
-    .equipo-info {
-      height: 6vh;
-      box-sizing: border-box;
-      padding: 0 20px;
-      background-color: ${({ theme }) => theme.bgSecundario || "#f8f9fa"};
-      border-bottom: 1px solid ${({ theme }) => theme.borde || "#dee2e6"};
-
-      &.disabled {
-        opacity: 0.6;
-        pointer-events: none;
-
-        .equipo-card {
-          background: #f0f0f0;
-          color: #999;
-
-          .responsable,
-          .ayudantes {
-            strong {
-              font-weight: 500;
-            }
-          }
-        }
-      }
-
-      .equipo-card {
-        background: white;
-        padding: 5px;
-        border-radius: 8px;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-
-        h4 {
-          margin: 0 0 15px 0;
-          color: ${({ theme }) => theme.text};
-          font-size: 16px;
-          font-weight: 600;
-        }
-
-        .equipo-content {
-          display: grid;
-          grid-template-columns: 1fr 2fr;
-          gap: 15px;
-
-          @media (max-width: 768px) {
-            grid-template-columns: 1fr;
-          }
-
-          .responsable,
-          .ayudantes {
-            strong {
-              color: ${({ theme }) => theme.text};
-            }
-
-            span {
-              color: ${({ theme }) => theme.textSecundario || "#666"};
-            }
-          }
-
-          .ayudantes {
-            display: flex;
-            gap: 5px;
-            .quitar {
-              margin: 0;
-              padding: 0;
-              list-style: none;
-
-              li {
-                color: ${({ theme }) => theme.textSecundario || "#666"};
-              }
-            }
-          }
-        }
+    strong {
+      color: ${({ theme }) => theme.text};
+      font-weight: 600;
+    }
+    span,
+    li {
+      color: ${({ theme }) => theme.textsecundario};
+    }
+    .ayudantes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .quitar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      li:not(:last-child)::after {
+        content: ",";
       }
     }
   }
