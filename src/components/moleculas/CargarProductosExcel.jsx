@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import styled from "styled-components";
+import { FiDownload, FiUpload } from "react-icons/fi";
 import { BotonCerrar } from "./BotonCerrar";
 import { v } from "../../styles/variables";
 import {
@@ -203,18 +204,17 @@ export function CargarProductosExcel({ onClose }) {
                         link.download = "formato-productos.xlsx";
                         link.click();
                       }}
-                      bgcolor={v.colorBotones}
-                      titulo="Descargar Formato"
-                      icono={<v.iconoguardar />}
-                      color="#fff"
+                      type="button"
+                      variant="secondary"
+                      titulo="Descargar formato"
+                      icono={<FiDownload />}
                     />
 
                     <Btnsave
                       funcion={() => fileInputRef.current?.click()}
-                      bgcolor={v.colorBotones}
-                      titulo="Seleccionar Archivo"
-                      icono={<v.iconoagregar />}
-                      color="#fff"
+                      type="button"
+                      titulo="Seleccionar archivo"
+                      icono={<FiUpload />}
                     />
                   </div>
                 </div>
@@ -326,9 +326,9 @@ export function CargarProductosExcel({ onClose }) {
                 <div className="actions">
                   <Btnsave
                     funcion={() => setPreviewData([])}
-                    bgcolor="#6b7280"
-                    titulo="Seleccionar Otro"
-                    color="#fff"
+                    type="button"
+                    variant="secondary"
+                    titulo="Seleccionar otro"
                   />
 
                   {productosValidos > 0 && (

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import styled from "styled-components";
+import { FiDownload } from "react-icons/fi";
 import { BotonCerrar } from "./BotonCerrar";
 import { v } from "../../styles/variables";
 import { Btnsave, Spinner } from "../../index";
@@ -423,9 +424,9 @@ export function ExportarProductosExcel({ onClose }) {
               <div className="actions">
                 <Btnsave
                   funcion={onClose}
-                  bgcolor="#6b7280"
+                  type="button"
+                  variant="secondary"
                   titulo="Cancelar"
-                  color="#fff"
                 />
 
                 <Btnsave
@@ -434,8 +435,8 @@ export function ExportarProductosExcel({ onClose }) {
                   titulo={`Exportar ${
                     tipoExportacion === "general" ? "Resumen" : "Completo"
                   }`}
-                  icono={<v.iconoagregar />}
-                  color="#fff"
+                  type="button"
+                  icono={<FiDownload />}
                 />
               </div>
             </div>
@@ -530,9 +531,9 @@ const Container = styled.div`
 
         .actions {
           display: flex;
-          gap: 15px;
-          justify-content: center;
-          margin-top: 25px;
+          gap: 10px;
+          justify-content: flex-end;
+          margin-top: 24px;
         }
       }
     }
