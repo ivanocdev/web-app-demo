@@ -35,7 +35,7 @@ export const LinksArray = [
     to: "/",
   },
   {
-    label: "Almacen",
+    label: "Almacén",
     icon: FaWarehouse,
     to: "/almacen",
   },

@@ -83,152 +83,108 @@ const Container = styled.div`
   position: relative;
   z-index: 2;
   height: 90vh;
-  width: 65px;
-  overflow-y: hidden;
-  overflow-x: hidden;
-  border-radius: 30px;
-  box-shadow: -2px 0px 4px rgba(0, 0, 0, 0.25), 4px 4px 2px rgba(0, 0, 0, 0.25);
+  width: 68px;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid ${({ theme }) => theme.color2};
+  box-shadow: 0 8px 24px -12px rgba(16, 24, 40, 0.25);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  transition: 0.3s ease-in-out;
-
-  .Sidebarbutton-in-logo {
-    border-radius: 50%;
-    cursor: pointer;
-    width: 60px;
-    height: 60px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    svg {
-      font-size: 25px;
-      color: ${({ theme }) => theme.text};
-      font-weight: bold;
-    }
-  }
-
-  &::-webkit-scrollbar {
-    width: 6px;
-    border-radius: 10px;
-  }
-  &::-webkit-scrollbar-thumb {
-    background-color: ${(props) => props.theme.colorScroll};
-    border-radius: 10px;
-  }
+  gap: 4px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  transition: width 0.25s ease-in-out;
 
   &.active {
-    width: 260px;
+    width: 240px;
   }
+
+  /* Toggle (hamburger / back arrow) and brand */
   .Logocontent {
     cursor: pointer;
-    height: 60px;
+    height: 48px;
     display: flex;
     align-items: center;
-    width: 100%;
 
     .content {
       display: flex;
       align-items: center;
       justify-content: center;
       width: 100%;
+      height: 44px;
+      border-radius: 12px;
+      transition: background-color 0.15s;
+      &:hover {
+        background: ${({ theme }) => theme.bgtotalFuerte};
+      }
     }
-
     .content.open {
       justify-content: start;
-      gap: 20px;
-      padding-left: 20px;
-      padding-right: 10px;
+      gap: 14px;
+      padding-left: 14px;
     }
-
     .Linkicon {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 25px;
-      font-size: 25px;
+      font-size: 18px;
     }
-
     .label_ver {
-      transition: 0.3s ease-in-out;
-      opacity: 1;
-      display: inline-block;
-      font-size: 25px;
-      font-weight: bold;
+      font-size: 20px;
+      font-weight: 700;
       color: ${(props) => props.theme.text};
     }
   }
 
   .LinkContainer {
-    position: relative;
-    text-transform: uppercase;
-    font-weight: 700;
     display: flex;
     width: 100%;
-    justify-content: center;
-  }
-
-  .active {
-    position: relative;
-    text-transform: uppercase;
-    font-weight: 700;
-    display: flex;
-    width: 100%;
-    justify-content: start;
   }
 
   .Links {
-    border-radius: 12px;
     display: flex;
     align-items: center;
-    text-decoration: none;
     width: 100%;
-    color: ${(props) => props.theme.text};
-    position: relative;
-    padding: 10px 0;
+    height: 44px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: ${({ theme }) => theme.textsecundario};
+    transition: background-color 0.15s, color 0.15s;
+
     .content {
       display: flex;
+      align-items: center;
       justify-content: center;
       width: 100%;
-      align-items: center;
-      padding: 0;
-      .Linkicon {
-        min-width: 25px;
-        font-size: 25px;
-
-        svg {
-          font-size: 25px;
-        }
-      }
-
-      .label_ver {
-        opacity: 1;
-        display: initial;
-        font-size: 18px;
-        font-weight: bold;
-      }
-      .label_oculto {
-        opacity: 0;
-        display: none;
-      }
-
       &.open {
         justify-content: start;
-        gap: 20px;
-        padding-left: 20px;
-        padding-right: 10px;
+        gap: 14px;
+        padding-left: 14px;
       }
+    }
+    .Linkicon {
+      flex: none;
+      font-size: 19px;
+    }
+    .label_ver {
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .label_oculto {
+      display: none;
     }
 
     &:hover {
-      background: ${(props) => props.theme.bgAlpha};
-      border-radius: 25px;
+      background: ${({ theme }) => theme.bgtotalFuerte};
+      color: ${({ theme }) => theme.text};
     }
-
     &.active {
-      color: ${(props) => props.theme.color1};
-      font-weight: 600;
+      background: ${v.colorBotones}1a;
+      color: ${({ theme }) => theme.color1};
+    }
+    &:focus-visible {
+      outline: 3px solid ${v.colorBotones}55;
+      outline-offset: 1px;
     }
   }
 `;
@@ -243,5 +199,6 @@ const Main = styled.div`
 const Divider = styled.div`
   height: 1px;
   width: 100%;
-  margin: ${() => v.lgSpacing} 0;
+  margin: 10px 0;
+  background: ${({ theme }) => theme.color2};
 `;
