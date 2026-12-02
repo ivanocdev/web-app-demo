@@ -236,7 +236,6 @@ const Container = styled.div`
   .responsive-table {
     width: 100%;
     border-collapse: collapse;
-    font-family: Arial, sans-serif;
     height: 69vh;
 
     thead {
