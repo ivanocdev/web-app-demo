@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { v } from "../../../styles/variables";
 import { LinksArray, SecondarylinksArray, ToggleTema } from "../../../index";
 
 import { NavLink } from "react-router-dom";
@@ -24,6 +25,7 @@ export default function SidebarMovile({ isOpen, setIsOpen }) {
     <>
       <Header>
         <LogoSection>
+          <img src={v.logo} alt="" className="marca" />
           <span className="logo">Rackly</span>
         </LogoSection>
 
@@ -39,6 +41,7 @@ export default function SidebarMovile({ isOpen, setIsOpen }) {
       <MobileMenu $isopen={isOpen}>
         <MenuHeader>
           <div className="logo-section">
+            <img src={v.logo} alt="" className="marca" />
             <span className="logo">Rackly</span>
           </div>
           <CloseButton onClick={() => setIsOpen(false)}>
@@ -123,6 +126,13 @@ const Header = styled.header`
 `;
 
 const LogoSection = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  .marca {
+    width: 32px;
+    height: 32px;
+  }
   .logo {
     font-size: 24px;
     font-weight: bold;
@@ -207,6 +217,13 @@ const MenuHeader = styled.div`
   border-bottom: 1px solid ${({ theme }) => theme.bgAlpha};
 
   .logo-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    .marca {
+      width: 32px;
+      height: 32px;
+    }
     .logo {
       font-size: 24px;
       font-weight: bold;
@@ -261,9 +278,11 @@ const LinkContainer = styled.div`
     align-items: center;
     text-decoration: none;
     color: ${({ theme }) => theme.text};
-    padding: 15px 0;
+    box-sizing: border-box;
+    height: 48px;
+    padding: 0 14px;
     border-radius: 12px;
-    transition: 0.3s ease;
+    transition: background-color 0.15s, color 0.15s;
     background: none;
     border: none;
     cursor: pointer;
@@ -273,32 +292,32 @@ const LinkContainer = styled.div`
     text-align: left;
 
     .link-icon {
-      min-width: 24px;
-      font-size: 24px;
-      margin-right: 15px;
+      flex: none;
+      font-size: 20px;
+      margin-right: 14px;
+      color: ${({ theme }) => theme.textsecundario};
     }
 
     .link-label {
       font-weight: 600;
-      text-transform: uppercase;
     }
 
     &:hover {
-      background: ${({ theme }) => theme.bgAlpha};
-      border-radius: 12px;
+      background: ${({ theme }) => theme.bgtotalFuerte};
     }
 
     &.active {
       color: ${({ theme }) => theme.color1};
-      background: ${({ theme }) => theme.bgAlpha};
-      border-radius: 12px;
+      background: ${v.colorBotones}1a;
+      .link-icon {
+        color: inherit;
+      }
     }
   }
 
   .logout-button {
     text-align: left;
     font-weight: 600;
-    text-transform: uppercase;
   }
 `;
 
