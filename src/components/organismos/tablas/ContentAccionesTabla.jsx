@@ -1,7 +1,8 @@
 import styled from "styled-components";
 import { AccionTabla } from "../../../index";
 import { v } from "../../../styles/variables";
-import { Icon } from "@iconify/react";
+import { MdDelete } from "react-icons/md";
+import { FaEye, FaTruckFast } from "react-icons/fa6";
 
 export function ContentAccionesTabla({
   funcionEditar,
@@ -24,7 +25,7 @@ export function ContentAccionesTabla({
           funcion={funcionEliminar}
           fontSize="20px"
           color="#f76e8e"
-          icono={<Icon icon="material-symbols:delete" />}
+          icono={<MdDelete />}
         />
       )}
       {funcionSurtir && (
@@ -32,7 +33,7 @@ export function ContentAccionesTabla({
           funcion={funcionSurtir}
           fontSize="20px"
           color={v.verde}
-          icono={<Icon icon="mdi:truck-fast" />}
+          icono={<FaTruckFast />}
         />
       )}
       {funcionVer && (
@@ -40,7 +41,7 @@ export function ContentAccionesTabla({
           funcion={funcionVer}
           fontSize="20px"
           color={v.colorPrincipal}
-          icono={<Icon icon="mdi:eye" />}
+          icono={<FaEye />}
         />
       )}
     </Container>

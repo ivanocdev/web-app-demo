@@ -1,6 +1,14 @@
 
 
 import { v } from "../styles/variables";
+import {
+  FaArrowRightFromBracket,
+  FaBoxesStacked,
+  FaChartLine,
+  FaFileInvoiceDollar,
+  FaUsers,
+  FaWarehouse,
+} from "react-icons/fa6";
 
 export const DesplegableUser = [
   {
@@ -23,34 +31,34 @@ export const DesplegableUser = [
 export const LinksArray = [
   {
     label: "Dashboard",
-    icon: "fa6-solid:chart-line",
+    icon: FaChartLine,
     to: "/",
   },
   {
     label: "Almacen",
-    icon: "fa6-solid:clipboard",
+    icon: FaWarehouse,
     to: "/almacen",
   },
   {
     label: "Ventas",
-    icon: "fa6-solid:file-invoice-dollar",
+    icon: FaFileInvoiceDollar,
     to: "/ventas",
   },
   {
     label: "Racks",
-    icon: "fa6-solid:boxes-stacked",
+    icon: FaBoxesStacked,
     to: "/racks",
   },
   {
     label: "Usuarios",
-    icon: "fa6-solid:users",
+    icon: FaUsers,
     to: "/usuarios",
   },
 ];
 export const SecondarylinksArray = [
   {
     label: "Salir",
-    icon: "mingcute:align-arrow-left-fill",
+    icon: FaArrowRightFromBracket,
     to: "/salir",
   },
 ];

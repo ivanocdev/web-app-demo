@@ -2,7 +2,6 @@ import styled from "styled-components";
 import { LinksArray, SecondarylinksArray, ToggleTema } from "../../../index";
 import { v } from "../../../styles/variables";
 import { NavLink } from "react-router-dom";
-import { Icon } from "@iconify/react";
 import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "../../../store/AuthStore";
 import { forwardRef } from "react";
@@ -29,7 +28,7 @@ export const Sidebar = forwardRef(({ state, setState }, ref) => {
 
         <Divider />
 
-        {LinksArray.map(({ icon, label, to }) => (
+        {LinksArray.map(({ icon: LinkIcon, label, to }) => (
           <div
             className={state ? "LinkContainer active" : "LinkContainer"}
             key={label}
@@ -39,7 +38,7 @@ export const Sidebar = forwardRef(({ state, setState }, ref) => {
               className={({ isActive }) => `Links${isActive ? ` active` : ``}`}
             >
               <section className={state ? "content open" : "content"}>
-                <Icon className="Linkicon" icon={icon} />
+                <LinkIcon className="Linkicon" />
                 <span className={state ? "label_ver" : "label_oculto"}>
                   {label}
                 </span>
@@ -48,7 +47,7 @@ export const Sidebar = forwardRef(({ state, setState }, ref) => {
           </div>
         ))}
         <Divider />
-        {SecondarylinksArray.map(({ icon, label, to, color }) => (
+        {SecondarylinksArray.map(({ icon: LinkIcon, label, to, color }) => (
           <div
             className={state ? "LinkContainer active" : "LinkContainer"}
             key={label}
@@ -64,7 +63,7 @@ export const Sidebar = forwardRef(({ state, setState }, ref) => {
               className={({ isActive }) => `Links${isActive ? ` active` : ``}`}
             >
               <section className={state ? "content open" : "content"}>
-                <Icon color={color} className="Linkicon" icon={icon} />
+                <LinkIcon color={color} className="Linkicon" />
                 <span className={state ? "label_ver" : "label_oculto"}>
                   {label}
                 </span>

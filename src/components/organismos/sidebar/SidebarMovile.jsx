@@ -2,7 +2,7 @@ import styled from "styled-components";
 import { LinksArray, SecondarylinksArray, ToggleTema } from "../../../index";
 
 import { NavLink } from "react-router-dom";
-import { Icon } from "@iconify/react";
+import { MdClose } from "react-icons/md";
 import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "../../../store/AuthStore";
 
@@ -42,13 +42,13 @@ export default function SidebarMovile({ isOpen, setIsOpen }) {
             <span className="logo">Rackly</span>
           </div>
           <CloseButton onClick={() => setIsOpen(false)}>
-            <Icon icon="material-symbols:close" />
+            <MdClose />
           </CloseButton>
         </MenuHeader>
 
         <MenuContent>
           <LinkSection>
-            {LinksArray.map(({ icon, label, to }) => (
+            {LinksArray.map(({ icon: LinkIcon, label, to }) => (
               <LinkContainer key={label}>
                 <NavLink
                   to={to}
@@ -57,7 +57,7 @@ export default function SidebarMovile({ isOpen, setIsOpen }) {
                   }
                   onClick={handleLinkClick}
                 >
-                  <Icon className="link-icon" icon={icon} />
+                  <LinkIcon className="link-icon" />
                   <span className="link-label">{label}</span>
                 </NavLink>
               </LinkContainer>
@@ -67,14 +67,14 @@ export default function SidebarMovile({ isOpen, setIsOpen }) {
           <Divider />
 
           <LinkSection>
-            {SecondarylinksArray.map(({ icon, label, to, color }) => (
+            {SecondarylinksArray.map(({ icon: LinkIcon, label, to, color }) => (
               <LinkContainer key={label}>
                 {label === "Salir" ? (
                   <button
                     className="menu-link logout-button"
                     onClick={handleLogout}
                   >
-                    <Icon className="link-icon" icon={icon} style={{ color }} />
+                    <LinkIcon className="link-icon" style={{ color }} />
                     <span className="link-label">{label}</span>
                   </button>
                 ) : (
@@ -85,7 +85,7 @@ export default function SidebarMovile({ isOpen, setIsOpen }) {
                     }
                     onClick={handleLinkClick}
                   >
-                    <Icon className="link-icon" icon={icon} style={{ color }} />
+                    <LinkIcon className="link-icon" style={{ color }} />
                     <span className="link-label">{label}</span>
                   </NavLink>
                 )}

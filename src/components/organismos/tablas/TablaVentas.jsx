@@ -9,7 +9,7 @@ import {
 
 import { useState, useEffect } from "react";
 
-import { Icon } from "@iconify/react";
+import { HiOutlineDocumentText } from "react-icons/hi";
 import { Device } from "../../../index";
 
 import { FaCaretDown, FaCaretUp } from "react-icons/fa6";
@@ -179,7 +179,7 @@ export function TablaVentas({
             rel="noopener noreferrer"
             className="btn-ver-factura"
           >
-            <Icon icon="line-md:document-twotone" />
+            <HiOutlineDocumentText />
           </a>
         ) : (
           <span>-</span>
