@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { v } from "../../../styles/variables";
 
 
 
@@ -29,16 +30,18 @@ const Container = styled.div`
     transition: background-color 5000s ease-in-out 0s;
   }
   .form__field {
-    border: 2px solid ${({ theme }) => theme.color2};
-    border-radius: 15px;
+    box-sizing: border-box;
+    width: 100%;
+    height: 48px;
+    border: 1px solid ${({ theme }) => theme.color2};
+    border-radius: 12px;
     font-family: inherit;
     outline: 0;
-    font-size: 17px;
+    font-size: 16px;
     color: ${(props) => props.theme.text};
-    padding: 12px;
+    padding: 0 14px;
     background: inherit;
-    transition: border-color 0.2s;
-    width: 94%;
+    transition: border-color 0.15s, box-shadow 0.15s;
     &.disabled {
       color: #696969;
       background: #2d2d2d;
@@ -53,9 +56,8 @@ const Container = styled.div`
   }
 
   .form__field:focus {
-    font-weight: 700;
-    border-image-slice: 1;
-    border: 2px solid #1cb0f6;
+    border-color: ${v.colorBotones};
+    box-shadow: 0 0 0 3px ${v.colorBotones}26;
   }
   .form__field:required,
   .form__field:invalid {

@@ -55,7 +55,9 @@ export function LoginTemplate() {
           <InputText2>
             <input
               className="form__field"
-              placeholder="email"
+              placeholder="Correo electrónico"
+              aria-label="Correo electrónico"
+              autoComplete="email"
               type="email"
               name="email"
               value={formData.email}
@@ -68,7 +70,9 @@ export function LoginTemplate() {
           <InputText2>
             <input
               className="form__field"
-              placeholder="contraseña"
+              placeholder="Contraseña"
+              aria-label="Contraseña"
+              autoComplete="current-password"
               type="password"
               name="password"
               value={formData.password}
@@ -80,9 +84,7 @@ export function LoginTemplate() {
 
           <Btnsave
             type="submit"
-            titulo={loading ? "INGRESANDO..." : "INGRESAR"}
-            bgcolor="#1CB0F6"
-            color="255, 255, 255"
+            titulo={loading ? "Ingresando..." : "Ingresar"}
             width="100%"
             disabled={loading}
           />
