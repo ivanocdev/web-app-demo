@@ -87,7 +87,7 @@ export function TablaProductosVenta({
     {
       accessorKey: "productos.codigo",
       meta: { className: "secundario" },
-      header: "#",
+      header: "Código",
       cell: (info) => <span>{info.getValue()}</span>,
       enableColumnFilter: true,
       filterFn: (row, columnId, filterStatuses) => {

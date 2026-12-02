@@ -71,7 +71,7 @@ export function TablaProductos({
     {
       accessorKey: "codigo",
       meta: { className: "secundario" },
-      header: "#",
+      header: "Código",
       cell: (info) => <span>{info.getValue()}</span>,
     },
     {

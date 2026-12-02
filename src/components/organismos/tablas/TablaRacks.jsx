@@ -62,7 +62,7 @@ export function TablaRacks({
   const columns = [
     {
       accessorKey: "codigo_rack",
-      header: "# RACK",
+      header: "Rack",
       cell: (info) => <span>{info.getValue()}</span>,
     },
 
