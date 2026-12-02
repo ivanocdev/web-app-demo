@@ -42,7 +42,7 @@ export const Light = {
   bgcards: "#ffffff",
   colortitlecard: "#363637",
   colorsubtitlecard: "#080808",
-  color1: "#023E8A",
+  color1: "#4338CA",
   color2: "#E5E5E5",
 };
 export const Dark = {
@@ -89,6 +89,6 @@ export const Dark = {
   sizeoficon: "1.4em",
   colorSubtitle: "#b7b7b7",
   colorScroll: "#434343",
-  color1: "#023E8A",
+  color1: "#A5B4FC",
   color2: "#37464F",
 };

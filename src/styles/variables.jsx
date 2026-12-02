@@ -67,9 +67,10 @@ import { FaSearch } from "react-icons/fa";
 import { FaFilter } from "react-icons/fa";
 
 export const v = {
-  colorPrincipal: `#023E8A`,
+  // Brand indigo (same as the logo): buttons, active states, charts.
+  colorPrincipal: `#4338CA`,
   colorSecundario: `#DAC1FF`,
-  colorBotones: `#2264E5`,
+  colorBotones: `#4F46E5`,
 
   iconoagregar: GrAdd,
   iconobarras: FaBars,

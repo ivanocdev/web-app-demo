@@ -3,12 +3,12 @@ import styled from "styled-components";
 import { Device } from "../../../styles/breakpoints";
 
 const COLORS = [
-  "#023E8A",
-  "#0077B6",
-  "#0096C7",
-  "#00B4D8",
-  "#48CAE4",
-  "#90E0EF",
+  "#4F46E5",
+  "#6366F1",
+  "#818CF8",
+  "#A5B4FC",
+  "#C7D2FE",
+  "#E0E7FF",
 ];
 
 export function CardEntradas({ data, loading }) {

@@ -3,7 +3,7 @@ import { ClockLoader } from "react-spinners";
 export function Spinner() {
   return (
     <Container>
-      <ClockLoader color="#2264E5" size={200} />
+      <ClockLoader color="#4F46E5" size={200} />
     </Container>
   );
 }

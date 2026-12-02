@@ -60,7 +60,7 @@ export function CardPedidosFecha({ data, loading }) {
                 <Line
                   type="monotone"
                   dataKey="pedidos"
-                  stroke="#023E8A"
+                  stroke="#4F46E5"
                   strokeWidth={3}
                   dot={{
                     fill: "#fff",
@@ -68,7 +68,7 @@ export function CardPedidosFecha({ data, loading }) {
                     r: 6,
                     cursor: "pointer",
                   }}
-                  activeDot={{ r: 8, fill: "#023E8A", cursor: "pointer" }}
+                  activeDot={{ r: 8, fill: "#4F46E5", cursor: "pointer" }}
                 />
               </LineChart>
             </ResponsiveContainer>
