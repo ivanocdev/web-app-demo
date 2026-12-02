@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { tablaBase } from "../../../styles/tablaBase";
+import { formatearFecha } from "../../../utils/formato";
 import {
   ContentAccionesTabla,
   Paginacion,
@@ -45,7 +46,7 @@ export function TablaCajas({
     {
       accessorKey: "fecha_caducidad",
       header: "CADUCIDAD",
-      cell: (info) => <span>{info.getValue() || "-"}</span>,
+      cell: (info) => <span>{formatearFecha(info.getValue())}</span>,
     },
     {
       accessorKey: "ubicacion",
@@ -69,7 +70,7 @@ export function TablaCajas({
     {
       accessorKey: "fecha_entrada",
       header: "ENTRADA",
-      cell: (info) => <span>{info.getValue()?.split("T")[0] || "-"}</span>,
+      cell: (info) => <span>{formatearFecha(info.getValue())}</span>,
     },
 
     {

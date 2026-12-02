@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { tablaBase } from "../../../styles/tablaBase";
+import { claveEstado, etiquetaEstado } from "../../../utils/formato";
 import {
   ContentAccionesTabla,
   Paginacion,
@@ -130,8 +131,8 @@ export function TablaProductosVenta({
       meta: { className: "centro" },
       header: "ESTADO",
       cell: (info) => (
-        <span className={`estado-badge ${info.getValue() || "incompleto"}`}>
-          {info.getValue() || "Incompleto"}
+        <span className={`estado-badge ${claveEstado(info.getValue() || "incompleto")}`}>
+          {etiquetaEstado(info.getValue(), "Incompleto")}
         </span>
       ),
     },

@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { tablaBase } from "../../../styles/tablaBase";
+import { claveEstado, etiquetaEstado, formatearFecha } from "../../../utils/formato";
 import {
   useUsuariosStore,
   Paginacion,
@@ -101,8 +102,8 @@ export function TablaUsuarios({
         meta: { className: "centro" },
         header: "ESTADO",
         cell: (info) => (
-          <span className={`estado ${info.getValue()?.toLowerCase()}`}>
-            {info.getValue() || "ACTIVO"}
+          <span className={`estado ${claveEstado(info.getValue() || "activo")}`}>
+            {etiquetaEstado(info.getValue(), "Activo")}
           </span>
         ),
       },
@@ -110,11 +111,7 @@ export function TablaUsuarios({
         accessorKey: "fecharegistro",
         header: "REGISTRO",
         cell: (info) => (
-          <span>
-            {info.getValue()
-              ? new Date(info.getValue()).toLocaleDateString()
-              : "-"}
-          </span>
+          <span>{formatearFecha(info.getValue())}</span>
         ),
       },
       {

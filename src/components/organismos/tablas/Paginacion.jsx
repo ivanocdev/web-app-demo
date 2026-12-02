@@ -25,7 +25,7 @@ export const Paginacion = ({ table }) => {
 
       <section className="paginacion">
         <div className="filas-por-pagina">
-          <span>Filas por pagina:</span>
+          <span>Filas por página:</span>
           <select
             value={table.getState().pagination.pageSize}
             onChange={(e) => {

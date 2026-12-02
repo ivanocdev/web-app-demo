@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { tablaBase } from "../../../styles/tablaBase";
+import { claveEstado, etiquetaEstado, formatearFecha } from "../../../utils/formato";
 import {
   useVentasStore,
   Paginacion,
@@ -132,7 +133,7 @@ export function TablaVentas({
   const columns = [
     {
       accessorKey: "codigo",
-      header: "# CODIGO",
+      header: "Código",
       cell: (info) => <span>{info.getValue()}</span>,
     },
     {
@@ -156,7 +157,7 @@ export function TablaVentas({
       accessorKey: "fecha",
       header: "FECHA",
       cell: (info) => (
-        <span>{new Date(info.getValue()).toLocaleDateString()}</span>
+        <span>{formatearFecha(info.getValue())}</span>
       ),
     },
     {
@@ -195,12 +196,8 @@ export function TablaVentas({
       cell: (info) => {
         const estado = info.getValue();
         return (
-          <span
-            className={`estado-badge ${
-              estado === "Devolucion" ? "devolucion" : "normal"
-            }`}
-          >
-            {estado || "Normal"}
+          <span className={`estado-badge ${claveEstado(estado)}`}>
+            {etiquetaEstado(estado)}
           </span>
         );
       },

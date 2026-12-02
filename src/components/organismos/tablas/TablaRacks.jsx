@@ -80,7 +80,7 @@ export function TablaRacks({
     {
       accessorKey: "posicion",
       meta: { className: "centro" },
-      header: "POSICION",
+      header: "Posición",
       cell: (info) => <span>{info.getValue() || 0}</span>,
     },
 
