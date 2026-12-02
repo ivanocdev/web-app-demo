@@ -135,11 +135,9 @@ export function RegistrarUsuario({
               accion={accion}
             />
 
-            <Btnsave
-              icono={<v.iconoguardar />}
-              titulo="Guardar"
-              bgcolor={v.colorBotones}
-            />
+            <div style={{ marginTop: "24px" }}>
+              <Btnsave icono={<v.iconoguardar />} titulo="Guardar" width="100%" />
+            </div>
           </form>
         </div>
       )}
