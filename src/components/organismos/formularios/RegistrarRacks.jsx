@@ -238,6 +238,8 @@ const Container = styled.div`
   z-index: 1000;
 
   .sub-contenedor {
+
+    box-sizing: border-box;
     max-height: calc(100vh - 32px);
     overflow-y: auto;
     position: relative;

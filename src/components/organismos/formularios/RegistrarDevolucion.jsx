@@ -181,6 +181,8 @@ const Container = styled.div`
   z-index: 1000;
 
   .sub-contenedor {
+
+    box-sizing: border-box;
     position: relative;
     width: 600px;
     max-width: 90%;
