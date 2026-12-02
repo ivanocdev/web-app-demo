@@ -1,6 +1,5 @@
 import { useRef } from "react";
-import { Btnsave } from "../../index";
-import { v } from "../../styles/variables";
+import { SelectorArchivo } from "./SelectorArchivo";
 
 
 export const PdfUploader = ({ onFileSelect, pdfPreview, isProcessing }) => {
@@ -23,17 +22,18 @@ export const PdfUploader = ({ onFileSelect, pdfPreview, isProcessing }) => {
         style={{ display: "none" }}
       />
 
-      <Btnsave
-        funcion={() => fileInputRef.current.click()}
-        titulo={isProcessing ? "Procesando..." : "Subir Factura PDF"}
-        icono={<v.iconoFlechabajo />}
-        bgcolor="#4CAF50"
-        color="#fff"
-        disabled={isProcessing}
+      <SelectorArchivo
+        onClick={() => fileInputRef.current.click()}
+        procesando={isProcessing}
+        titulo={pdfPreview ? "Cambiar factura (PDF)" : "Seleccionar factura (PDF)"}
+        ayuda="Los productos y cantidades se leen de la factura automáticamente."
       />
 
       {pdfPreview && (
-        <div className="pdf-preview">
+        <div
+          className="pdf-preview"
+          style={{ marginTop: "12px", borderRadius: "10px", overflow: "hidden" }}
+        >
           <iframe
             src={pdfPreview}
             width="100%"

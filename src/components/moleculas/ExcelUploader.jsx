@@ -1,6 +1,5 @@
 import { useRef } from "react";
-import { Btnsave } from "../../index";
-import { v } from "../../styles/variables";
+import { SelectorArchivo } from "./SelectorArchivo";
 
 
 export const ExcelUploader = ({ onFileSelect, excelPreview, isProcessing }) => {
@@ -23,13 +22,11 @@ export const ExcelUploader = ({ onFileSelect, excelPreview, isProcessing }) => {
         style={{ display: "none" }}
       />
 
-      <Btnsave
-        funcion={() => fileInputRef.current.click()}
-        titulo={isProcessing ? "Procesando..." : "Subir Excel"}
-        icono={<v.iconoagregar />}
-        bgcolor="#217346"
-        color="#fff"
-        disabled={isProcessing}
+      <SelectorArchivo
+        onClick={() => fileInputRef.current.click()}
+        procesando={isProcessing}
+        titulo={excelPreview ? "Cambiar archivo de Excel" : "Seleccionar archivo de Excel"}
+        ayuda="Archivo .xlsx o .xls con el formato de pedido."
       />
 
       {excelPreview && (
