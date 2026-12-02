@@ -224,7 +224,7 @@ const Container = styled.div`
     overflow-y: auto;
     position: relative;
     width: 500px;
-    max-width: 85%;
+    max-width: 90%;
     border-radius: 16px;
     background: ${({ theme }) => theme.bgtotal};
     box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.35);
