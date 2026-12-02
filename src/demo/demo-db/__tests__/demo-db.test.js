@@ -100,6 +100,13 @@ describe('embeds', () => {
   })
 })
 
+describe('filters on embeds', () => {
+  it('treats an embed without rows as null', async () => {
+    const { data } = await db.from('polizas').select('id, pagos(id)').not('pagos', 'is', null)
+    expect(data.map((p) => p.id)).toEqual([100, 101])
+  })
+})
+
 describe('modifiers', () => {
   it('orders with nulls last on ascending', async () => {
     const { data } = await db.from('polizas').select('id, prima').order('prima', { ascending: true })
@@ -150,6 +157,16 @@ describe('auth', () => {
     expect(ok.data.user.email).toBe('admin@demo.com')
     expect(ok.data.user.password).toBeUndefined()
     expect((await db.auth.getSession()).data.session).toBeTruthy()
+  })
+})
+
+describe('session restore', () => {
+  it('restores a session from its access token', async () => {
+    const { data } = await db.auth.signInWithPassword({ email: 'admin@demo.com', password: 'demo1234' })
+    await db.auth.signOut()
+    const restored = await db.auth.setSession({ access_token: data.session.access_token })
+    expect(restored.data.user.id).toBe('u-1')
+    expect((await db.auth.setSession({ access_token: 'nope' })).error).toBeTruthy()
   })
 })
 

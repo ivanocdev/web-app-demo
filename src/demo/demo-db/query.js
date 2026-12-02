@@ -8,6 +8,7 @@
 
 import { parseSelect } from './select.js'
 import { resolveEmbed } from './relations.js'
+import { clone } from './store.js'
 
 // ---------------------------------------------------------------------------
 // Value helpers
@@ -360,7 +361,7 @@ export class QueryBuilder {
 
   _isEmbedFilter(filter) {
     if (filter.embedOr) return true
-    if (!filter.column || !filter.column.includes('.')) return false
+    if (!filter.column) return false
     const prefix = filter.column.split('.')[0]
     return this._embedAliases().has(prefix)
   }
@@ -418,6 +419,15 @@ export class QueryBuilder {
       for (const f of embedFilters) {
         const prefix = f.embedOr ? f.embedOr.prefix : f.column.split('.')[0]
         const node = embeds[prefix]
+        if (!f.embedOr && f.column === prefix) {
+          // Filter on the embed itself, e.g. .not('chat_history', 'is', null):
+          // an empty list counts as null, like a left join with no matches.
+          const value = row[prefix]
+          const cell = Array.isArray(value) ? (value.length ? value : null) : value
+          const ok = applyOperator(cell, f.meta.op, f.meta.value)
+          if (!(f.meta.negate ? !ok : ok)) return false
+          continue
+        }
         const sub = f.column.slice(prefix.length + 1)
         const test = f.embedOr
           ? (r) => evalLogic(r, f.embedOr.tree, 'or')
@@ -478,9 +488,9 @@ export class QueryBuilder {
     const out = {}
     for (const node of tree) {
       if (node.type === 'star') {
-        Object.assign(out, structuredClone(row))
+        Object.assign(out, clone(row))
       } else if (node.type === 'column') {
-        out[node.alias] = structuredClone(readPath(row, node.name) ?? null)
+        out[node.alias] = clone(readPath(row, node.name) ?? null)
       } else if (node.type === 'embed') {
         const { target, related, many } = resolveEmbed(this.db, table, row, node)
         if (many) {

@@ -7,7 +7,7 @@
  * hooks and business logic.
  */
 
-import { DemoStore } from './store.js'
+import { DemoStore, uuid } from './store.js'
 import { QueryBuilder, normalizeError } from './query.js'
 
 const SESSION_KEY_SUFFIX = ':session'
@@ -106,7 +106,7 @@ export function createDemoClient(config = {}) {
         return { data: { user: null, session: null }, error: authError('User already registered', 422) }
       }
       const [user] = store.insertRows(config.authTable || 'auth_users', {
-        id: crypto.randomUUID(),
+        id: uuid(),
         email,
         password,
         user_metadata: options.data || {},
@@ -128,6 +128,20 @@ export function createDemoClient(config = {}) {
 
     async getUser() {
       return { data: { user: session?.user ?? null }, error: null }
+    },
+
+    async setSession({ access_token } = {}) {
+      // Tokens issued by this client look like demo.<base64 user id>.<ts>
+      try {
+        const userId = atob(String(access_token).split('.')[1])
+        const user = users().find((u) => u.id === userId)
+        if (!user) throw new Error('invalid')
+        writeSession(makeSession(user))
+        notify('TOKEN_REFRESHED')
+        return { data: { session, user: session.user }, error: null }
+      } catch {
+        return { data: { session: null, user: null }, error: authError('Invalid session', 401) }
+      }
     },
 
     async refreshSession() {
@@ -162,7 +176,7 @@ export function createDemoClient(config = {}) {
     admin: {
       async createUser({ email, password, user_metadata }) {
         const [user] = store.insertRows(config.authTable || 'auth_users', {
-          id: crypto.randomUUID(), email, password, user_metadata: user_metadata || {},
+          id: uuid(), email, password, user_metadata: user_metadata || {},
         })
         return { data: { user: publicUser(user) }, error: null }
       },

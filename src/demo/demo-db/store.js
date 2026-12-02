@@ -7,6 +7,14 @@
 
 const isNil = (v) => v === null || v === undefined
 
+// structuredClone isn't available in every JS runtime (e.g. Hermes on React Native).
+export const clone = (value) =>
+  globalThis.structuredClone
+    ? globalThis.structuredClone(value)
+    : value === undefined
+      ? value
+      : JSON.parse(JSON.stringify(value))
+
 function safeStorage() {
   try {
     if (typeof window === 'undefined' || !window.localStorage) return null
@@ -19,7 +27,7 @@ function safeStorage() {
   }
 }
 
-function uuid() {
+export function uuid() {
   if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID()
   return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
     const r = (Math.random() * 16) | 0
@@ -50,7 +58,7 @@ export class DemoStore {
         // Corrupted snapshot: fall back to the seed.
       }
     }
-    return structuredClone(this.seed)
+    return clone(this.seed)
   }
 
   persist() {
@@ -66,7 +74,7 @@ export class DemoStore {
   }
 
   reset() {
-    this.tables = structuredClone(this.seed)
+    this.tables = clone(this.seed)
     if (this.storage) {
       try { this.storage.removeItem(this.storageKey) } catch { /* ignore */ }
     }
@@ -115,7 +123,7 @@ export class DemoStore {
   insertRows(table, values) {
     const list = Array.isArray(values) ? values : [values]
     const inserted = list.map((v) => {
-      const row = this._withDefaults(table, structuredClone(v))
+      const row = this._withDefaults(table, clone(v))
       this.rows(table).push(row)
       return row
     })
@@ -131,7 +139,7 @@ export class DemoStore {
     for (const v of list) {
       const existing = this.rows(table).find((r) => keys.every((k) => !isNil(v[k]) && String(r[k]) === String(v[k])))
       if (existing) {
-        Object.assign(existing, structuredClone(v), { updated_at: new Date().toISOString() })
+        Object.assign(existing, clone(v), { updated_at: new Date().toISOString() })
         this._emit('UPDATE', table, [existing])
         result.push(existing)
       } else {
@@ -143,7 +151,7 @@ export class DemoStore {
   }
 
   updateRows(table, matches, values) {
-    const changes = structuredClone(values)
+    const changes = clone(values)
     matches.forEach((row) => Object.assign(row, changes))
     if (matches.length) this._emit('UPDATE', table, matches)
     this.persist()

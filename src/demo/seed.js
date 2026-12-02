@@ -95,7 +95,9 @@ const catalog = {
 const racks = []
 let rackId = 1
 for (const marca of marcas) {
-  for (const nivel of ['A', 'B', 'C']) {
+  // Juices use the low racks (A-C); everything else goes to D-F.
+  const niveles = marca.nombre === 'FRUTALIA' ? ['A', 'B', 'C'] : ['D', 'E', 'F']
+  for (const nivel of niveles) {
     for (let posicion = 1; posicion <= 4; posicion++) {
       for (const lado of ['1', '2']) {
         racks.push({
