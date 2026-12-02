@@ -96,7 +96,8 @@ export function RegistrarProductos({
       reset({
         codigo: dataSelect.codigo,
         nombre: dataSelect.nombre,
-        marca_id: dataSelect.marca_id || "",
+        // The list query brings the brand as a relation (marcas.id).
+        marca_id: dataSelect.marca_id ?? dataSelect.marcas?.id ?? "",
         cajas: dataSelect.cajas,
         cantidad: dataSelect.cantidad,
         racks: dataSelect.racks,
@@ -111,7 +112,9 @@ export function RegistrarProductos({
         racks: "",
       });
     }
-  }, [accion, dataSelect, reset]);
+    // Runs again once the marcas arrive: a <select> can only show the saved
+    // value when its option already exists.
+  }, [accion, dataSelect, reset, marcas]);
 
   return (
     <Container>

@@ -92,7 +92,7 @@ export function RegistrarUsuario({
         telefono: dataSelect.telefono || "",
         correo: dataSelect.correo || "",
         direccion: dataSelect.direccion || "",
-        id_rol: dataSelect.id_rol || "",
+        id_rol: dataSelect.id_rol ?? dataSelect.roles?.id ?? "",
         estado: dataSelect.estado || "ACTIVO",
       });
     } else {
@@ -105,7 +105,9 @@ export function RegistrarUsuario({
         estado: "ACTIVO",
       });
     }
-  }, [accion, dataSelect, reset]);
+    // Runs again once the roles arrive: a <select> can only show the saved
+    // value when its option already exists.
+  }, [accion, dataSelect, reset, roles]);
 
   return (
     <Container>

@@ -154,7 +154,7 @@ export function RegistrarVenta({
     if (accion === "Editar") {
       reset({
         codigo: dataSelect.codigo,
-        marca_id: dataSelect.marca_id || "",
+        marca_id: dataSelect.marca_id ?? dataSelect.marcas?.id ?? "",
         cantidad_productos: dataSelect.cantidad_productos,
         cantidad_total: dataSelect.cantidad_total,
         fecha: dataSelect.fecha
@@ -170,7 +170,9 @@ export function RegistrarVenta({
         fecha: "",
       });
     }
-  }, [accion, dataSelect, reset]);
+    // Runs again once the marcas arrive: a <select> can only show the saved
+    // value when its option already exists.
+  }, [accion, dataSelect, reset, marcas]);
 
   return (
     <Container>
