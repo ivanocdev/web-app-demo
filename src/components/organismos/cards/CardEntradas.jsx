@@ -1,259 +1,131 @@
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
-import styled from "styled-components";
-import { Device } from "../../../styles/breakpoints";
+import styled, { useTheme } from "styled-components";
+import { FaTruckRampBox } from "react-icons/fa6";
+import { tarjeta } from "../../../styles/tarjeta";
+import { EncabezadoTarjeta } from "./EncabezadoTarjeta";
 
-const COLORS = [
-  "#4F46E5",
-  "#6366F1",
-  "#818CF8",
-  "#A5B4FC",
-  "#C7D2FE",
-  "#E0E7FF",
-];
+const COLORS = ["#4F46E5", "#818CF8", "#C7D2FE", "#312E81", "#A5B4FC", "#6366F1"];
 
 export function CardEntradas({ data, loading }) {
+  const theme = useTheme();
   const chartData = data?.data || [];
   const total = data?.total || 0;
 
-  const CustomTooltip = ({ active, payload }) => {
-    if (active && payload && payload.length) {
-      const data = payload[0].payload;
-      return (
-        <TooltipContainer>
-          <div className="tooltip-content">
-            <div className="tooltip-header">
-              <div
-                className="tooltip-color"
-                style={{ backgroundColor: payload[0].color }}
-              />
-              <span className="tooltip-name">{data.nombre}</span>
-            </div>
-            <div className="tooltip-value">{data.cantidad}</div>
-          </div>
-        </TooltipContainer>
-      );
-    }
-    return null;
-  };
-
   return (
     <Container>
-      <section className="content">
-        <div className="header">
-          <h2>Entradas</h2>
+      <EncabezadoTarjeta icono={FaTruckRampBox} titulo="Entradas" subtitulo="Esta semana, por marca" />
+
+      {loading ? (
+        <div className="loading">
+          <p>Cargando...</p>
         </div>
-
-        {loading ? (
-          <div className="loading">
-            <p>Cargando...</p>
-          </div>
-        ) : chartData.length > 0 ? (
-          <div className="chart-content">
-            <div className="pie-header">
-              <span className="subtitle">Esta Semana</span>
-              <span className="total">{total}</span>
+      ) : chartData.length > 0 ? (
+        <div className="contenido">
+          <div className="dona">
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
+                <Pie
+                  data={chartData}
+                  dataKey="cantidad"
+                  nameKey="nombre"
+                  innerRadius="68%"
+                  outerRadius="100%"
+                  // A gap only makes sense between two or more slices.
+                  paddingAngle={chartData.length > 1 ? 2 : 0}
+                  stroke="none"
+                  isAnimationActive={false}
+                >
+                  {chartData.map((entry, index) => (
+                    <Cell key={entry.nombre} fill={COLORS[index % COLORS.length]} />
+                  ))}
+                </Pie>
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: theme.bgtotal,
+                    border: `1px solid ${theme.color2}`,
+                    borderRadius: "10px",
+                    fontSize: "12px",
+                  }}
+                  formatter={(value, name) => [value, name]}
+                />
+              </PieChart>
+            </ResponsiveContainer>
+            <div className="centro" aria-hidden="true">
+              <strong>{total}</strong>
+              <span>{total === 1 ? "entrada" : "entradas"}</span>
             </div>
-
-            <ChartContainer>
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart margin={{ top: 2, right: 2, bottom: 2, left: 2 }}>
-                  <Pie
-                    data={chartData}
-                    cx="50%"
-                    cy="50%"
-                    innerRadius="30%"
-                    outerRadius="90%"
-                    paddingAngle={2}
-                    dataKey="cantidad"
-                  >
-                    {chartData.map((entry, index) => (
-                      <Cell
-                        key={`cell-${index}`}
-                        fill={COLORS[index % COLORS.length]}
-                        stroke={COLORS[index % COLORS.length]}
-                        strokeWidth={0}
-                        style={{
-                          filter: "drop-shadow(0px 2px 4px rgba(0,0,0,0.1))",
-                          cursor: "pointer",
-                        }}
-                      />
-                    ))}
-                  </Pie>
-                  <Tooltip content={<CustomTooltip />} />
-                </PieChart>
-              </ResponsiveContainer>
-            </ChartContainer>
           </div>
-        ) : (
-          <div className="empty">
-            <p>No hay entradas esta semana</p>
-          </div>
-        )}
-      </section>
+          <ul className="leyenda">
+            {chartData.map((entry, index) => (
+              <li key={entry.nombre}>
+                <i style={{ background: COLORS[index % COLORS.length] }} />
+                <span>{entry.nombre}</span>
+                <b>{entry.cantidad}</b>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : (
+        <div className="empty">
+          <p>No hay entradas esta semana</p>
+        </div>
+      )}
     </Container>
   );
 }
 
 const Container = styled.div`
-  background-color: ${({ theme }) => theme.bgtotal};
-  border-radius: 10px;
-  box-shadow: -4px 0px 4px -2px rgba(0, 0, 0, 0.25),
-    2px 2px 4px 0px rgba(0, 0, 0, 0.25);
-  padding: 0 10px;
-  height: 200px;
+  ${tarjeta}
+  min-height: 240px;
 
-  .content {
-    height: 100%;
+  .contenido {
+    flex: 1;
+    min-height: 0;
     display: flex;
     flex-direction: column;
-    padding: 10px 0;
-    box-sizing: border-box;
+    gap: 12px;
   }
-
-  .header {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 10px;
-
-    h2 {
-      display: inline-block;
-      margin: 0;
-      padding: 0;
-      font-size: 18px;
-      font-weight: 600;
-      img {
-        width: 20px;
-      }
+  .dona {
+    position: relative;
+    flex: 1;
+    min-height: 120px;
+  }
+  .centro {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    pointer-events: none;
+    strong {
+      font-size: 22px;
+      line-height: 1;
     }
-  }
-
-  .chart-content {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    flex-grow: 1;
-  }
-
-  .pie-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 5px;
-    flex-shrink: 0;
-    padding: 0 5px;
-
-    .subtitle {
-      color: #9291a5;
-      font-size: 11px;
-    }
-
-    .total {
-      font-size: 20px;
-      font-weight: bold;
-      color: #333;
-    }
-  }
-
-  .loading,
-  .empty {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-grow: 1;
-
-    p {
-      color: #9291a5;
+    span {
       font-size: 12px;
-      margin: 0;
+      color: ${({ theme }) => theme.textsecundario};
     }
   }
-
-  .loading p {
-    animation: pulse 1.5s infinite;
-  }
-
-  @keyframes pulse {
-    0%,
-    100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0.5;
-    }
-  }
-
-  @media ${Device.laptop} {
-    height: 100%;
-  }
-`;
-
-const ChartContainer = styled.div`
-  flex-grow: 1;
-  min-height: 100px;
-
-  :focus {
-    display: none;
-  }
-
-  .recharts-wrapper {
-    .recharts-cartesian-grid-horizontal line,
-    .recharts-cartesian-grid-vertical line {
-      stroke: #f0f0f0;
-    }
-  }
-
-  .recharts-pie-sector:hover {
-    opacity: 0.8;
-    transform: scale(1.02);
-    transition: all 0.2s ease;
-  }
-
-  @media ${Device.laptop} {
-    min-height: 100px;
-  }
-`;
-
-const TooltipContainer = styled.div`
-  :focus {
-    display: none;
-  }
-  .tooltip-content {
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
-    padding: 8px 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    backdrop-filter: blur(10px);
-
-    .tooltip-header {
+  .leyenda {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 4px;
+    font-size: 12px;
+    li {
       display: flex;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 4px;
-
-      .tooltip-color {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        flex-shrink: 0;
-      }
-
-      .tooltip-name {
-        font-size: 12px;
-        font-weight: 500;
-        color: #333;
-      }
+      gap: 8px;
     }
-
-    .tooltip-value {
-      font-size: 14px;
-      font-weight: bold;
-      color: #2c3e50;
-      text-align: center;
-      padding: 2px 6px;
-      background: #f8f9fa;
-      border-radius: 4px;
+    i {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+    }
+    span {
+      flex: 1;
+      color: ${({ theme }) => theme.textsecundario};
     }
   }
 `;
