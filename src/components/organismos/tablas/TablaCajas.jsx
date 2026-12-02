@@ -114,8 +114,9 @@ export function TablaCajas({
       text: `¡No podrás revertir la eliminación de este ${tipoTexto}!`,
       icon: "warning",
       showCancelButton: true,
-      confirmButtonColor: "#3085d6",
-      cancelButtonColor: "#d33",
+      cancelButtonText: "Cancelar",
+      confirmButtonColor: "#D92D20",
+      cancelButtonColor: "#667085",
       confirmButtonText: "Sí, eliminarlo",
     });
 

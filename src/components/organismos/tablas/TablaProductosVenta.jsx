@@ -41,8 +41,8 @@ export function TablaProductosVenta({
       text: "Se descontará inventario de piso, suelto y cajas (en ese orden) para cubrir la cantidad pendiente.",
       icon: "question",
       showCancelButton: true,
-      confirmButtonColor: "#3085d6",
-      cancelButtonColor: "#d33",
+      confirmButtonColor: "#4F46E5",
+      cancelButtonColor: "#667085",
       confirmButtonText: "Sí, surtir",
       cancelButtonText: "Cancelar",
     }).then(async (result) => {

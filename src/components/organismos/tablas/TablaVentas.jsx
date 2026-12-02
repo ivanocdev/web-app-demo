@@ -56,8 +56,8 @@ export function TablaVentas({
       text: "Esta acción descontará el inventario necesario para cubrir el pedido.",
       icon: "question",
       showCancelButton: true,
-      confirmButtonColor: "#3085d6",
-      cancelButtonColor: "#d33",
+      confirmButtonColor: "#4F46E5",
+      cancelButtonColor: "#667085",
       confirmButtonText: "Sí, surtir",
       cancelButtonText: "Cancelar",
     }).then(async (result) => {
@@ -102,8 +102,8 @@ export function TablaVentas({
       text: "Una vez eliminada, ¡no podrá recuperar esta venta y todos sus productos asociados!",
       icon: "warning",
       showCancelButton: true,
-      confirmButtonColor: "#3085d6",
-      cancelButtonColor: "#d33",
+      confirmButtonColor: "#D92D20",
+      cancelButtonColor: "#667085",
       confirmButtonText: "Sí, eliminar",
       cancelButtonText: "Cancelar",
     }).then(async (result) => {

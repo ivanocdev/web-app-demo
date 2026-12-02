@@ -48,8 +48,8 @@ export function TablaUsuarios({
         text: "Una vez eliminado, ¡no podrá recuperar este usuario!",
         icon: "warning",
         showCancelButton: true,
-        confirmButtonColor: "#3085d6",
-        cancelButtonColor: "#d33",
+        confirmButtonColor: "#D92D20",
+        cancelButtonColor: "#667085",
         confirmButtonText: "Sí, eliminar",
         cancelButtonText: "Cancelar",
       }).then(async (result) => {
