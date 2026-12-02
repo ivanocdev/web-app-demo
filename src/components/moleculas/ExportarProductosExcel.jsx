@@ -382,7 +382,7 @@ export function ExportarProductosExcel({ onClose }) {
         <div className="sub-contenedor">
           <div className="headers">
             <section>
-              <h1>Exportar Productos a Excel</h1>
+              <h1>Exportar productos a Excel</h1>
             </section>
             <section>
               <BotonCerrar onClick={onClose} />
@@ -392,12 +392,12 @@ export function ExportarProductosExcel({ onClose }) {
           <div className="content">
             <div className="form-section">
               <div className="campo">
-                <label>Seleccionar Marca:</label>
+                <label>Marca</label>
                 <select
                   value={marcaSeleccionada}
                   onChange={(e) => setMarcaSeleccionada(e.target.value)}
                 >
-                  <option value="">-- Seleccionar Marca --</option>
+                  <option value="">Selecciona una marca</option>
                   {marcas.map((marca) => (
                     <option key={marca.id} value={marca.id}>
                       {marca.nombre}
@@ -407,7 +407,7 @@ export function ExportarProductosExcel({ onClose }) {
               </div>
 
               <div className="campo">
-                <label>Tipo de Exportación:</label>
+                <label>Tipo de exportación</label>
                 <select
                   value={tipoExportacion}
                   onChange={(e) => setTipoExportacion(e.target.value)}
@@ -433,7 +433,7 @@ export function ExportarProductosExcel({ onClose }) {
                   funcion={handleExportar}
                   bgcolor={v.colorBotones}
                   titulo={`Exportar ${
-                    tipoExportacion === "general" ? "Resumen" : "Completo"
+                    tipoExportacion === "general" ? "resumen" : "completo"
                   }`}
                   type="button"
                   icono={<FiDownload />}

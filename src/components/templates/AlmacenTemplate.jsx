@@ -124,7 +124,7 @@ export function AlmacenTemplate() {
               <Btnsave
                 funcion={nuevoRegistro}
                 type="button"
-                titulo="Nuevo Producto"
+                titulo="Nuevo producto"
                 icono={<FaPlus />}
               />
             </div>

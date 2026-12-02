@@ -160,7 +160,7 @@ export function CargarProductosExcel({ onClose }) {
         <div className="sub-contenedor">
           <div className="headers">
             <section>
-              <h1>Cargar Productos desde Excel</h1>
+              <h1>Cargar productos desde Excel</h1>
             </section>
             <section>
               <BotonCerrar onClick={onClose} />

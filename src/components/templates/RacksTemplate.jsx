@@ -66,7 +66,7 @@ export function RacksTemplate() {
               <Btnsave
                 funcion={nuevoRegistro}
                 type="button"
-                titulo="Nuevo Rack"
+                titulo="Nuevo rack"
                 icono={<FaPlus />}
               />
             </div>

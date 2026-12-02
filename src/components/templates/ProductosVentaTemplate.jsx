@@ -113,7 +113,7 @@ export function ProductosVentaTemplate({
               <Btnsave
                 funcion={nuevoRegistro}
                 type="button"
-                titulo="Asignar Equipo"
+                titulo="Asignar equipo"
                 icono={<FaUserPlus />}
               />
             </div>

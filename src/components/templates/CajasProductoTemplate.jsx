@@ -66,7 +66,7 @@ export function CajasProductoTemplate({
               <Btnsave
                 funcion={nuevoRegistro}
                 type="button"
-                titulo="Nuevo Registro"
+                titulo="Nuevo registro"
                 icono={<FaPlus />}
               />
             </div>

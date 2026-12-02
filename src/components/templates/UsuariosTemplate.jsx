@@ -48,7 +48,7 @@ export function UsuariosTemplate() {
             <Btnsave
               funcion={nuevoRegistro}
               type="button"
-              titulo="Nuevo Usuario"
+              titulo="Nuevo usuario"
               icono={<FaPlus />}
             />
           </div>

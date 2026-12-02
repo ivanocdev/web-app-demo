@@ -41,7 +41,7 @@ export const ExcelUploader = ({ onFileSelect, excelPreview, isProcessing }) => {
           }}
         >
           <h4 style={{ marginBottom: "10px", color: "#495057" }}>
-            Vista Previa del Excel
+            Vista previa del Excel
           </h4>
           <div style={{ marginBottom: "10px" }}>
             <strong>Marca:</strong> {excelPreview.marca}

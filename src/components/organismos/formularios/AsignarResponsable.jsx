@@ -174,7 +174,7 @@ export function AsignarResponsable({
         <div className="sub-contenedor">
           <div className="headers">
             <section>
-              <h1>Asignar Equipo de Trabajo</h1>
+              <h1>Asignar equipo de trabajo</h1>
             </section>
             <section>
               <BotonCerrar onClick={onClose} />
@@ -184,7 +184,7 @@ export function AsignarResponsable({
           <form onSubmit={handleSubmit(onSubmit)}>
             <section className="form-subcontainer">
               <div className="seccion">
-                <h3>Responsable Principal</h3>
+                <h3>Responsable principal</h3>
                 <article>
                   <InputText>
                     <select
@@ -249,7 +249,7 @@ export function AsignarResponsable({
               </div>
 
               <Btnsave
-                titulo="Asignar Equipo"
+                titulo="Asignar equipo"
                 bgcolor={v.colorBotones}
                 type="submit"
               />

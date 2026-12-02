@@ -65,7 +65,7 @@ export function VentasTemplate() {
                 funcion={nuevaDevolucion}
                 variant="secondary"
                 type="button"
-                titulo="Registrar Devolución"
+                titulo="Registrar devolución"
                 icono={<FaRotateLeft />}
               />
             )}
@@ -73,7 +73,7 @@ export function VentasTemplate() {
             <Btnsave
               funcion={nuevoRegistro}
               type="button"
-              titulo="Nueva Venta"
+              titulo="Nueva venta"
               icono={<FaPlus />}
             />
           </div>

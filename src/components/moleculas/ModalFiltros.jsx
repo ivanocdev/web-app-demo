@@ -66,7 +66,7 @@ export function ModalFiltros({
     <Overlay onClick={onClose}>
       <ModalContent onClick={(e) => e.stopPropagation()}>
         <ModalHeader>
-          <h3>Filtros de Búsqueda</h3>
+          <h3>Filtros de búsqueda</h3>
           <BotonCerrar onClick={onClose} />
         </ModalHeader>
 
@@ -75,7 +75,7 @@ export function ModalFiltros({
             <LoadingText>Cargando marcas...</LoadingText>
           ) : (
             <FilterSection>
-              <FilterLabel>Filtrar por Marca:</FilterLabel>
+              <FilterLabel>Marca</FilterLabel>
               <FilterSelect
                 value={marcaSeleccionada}
                 onChange={(e) => setMarcaSeleccionada(e.target.value)}
@@ -93,10 +93,10 @@ export function ModalFiltros({
 
         <ModalFooter>
           <SecondaryButton onClick={handleClearFilters}>
-            Limpiar Filtros
+            Limpiar filtros
           </SecondaryButton>
           <PrimaryButton onClick={handleApplyFilters} disabled={loading}>
-            Aplicar Filtros
+            Aplicar filtros
           </PrimaryButton>
         </ModalFooter>
       </ModalContent>
