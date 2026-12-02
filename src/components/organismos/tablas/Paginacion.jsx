@@ -1,0 +1,112 @@
+
+import styled from "styled-components";
+import { Btnpaginacion } from "../../../index";
+
+import { v } from "../../../styles/variables";
+
+export const Paginacion = ({ table }) => {
+  const opciones = [10, 20, 30, 50, 100];
+
+  return (
+    <Container>
+      <section className="paginacion">
+        <Btnpaginacion
+          disabled={!table.getCanPreviousPage()}
+          funcion={() => table.setPageIndex(0)}
+          icono={<v.iconotodos />}
+        />
+
+        <div className="info-registros">
+          <span>
+            {table.getFilteredRowModel().rows.length} registros en total
+          </span>
+        </div>
+      </section>
+
+      <section className="paginacion">
+        <div className="filas-por-pagina">
+          <span>Filas por pagina:</span>
+          <select
+            value={table.getState().pagination.pageSize}
+            onChange={(e) => {
+              table.setPageSize(Number(e.target.value));
+            }}
+          >
+            {opciones.map((pageSize) => (
+              <option key={pageSize} value={pageSize}>
+                {pageSize}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <Btnpaginacion
+          disabled={!table.getCanPreviousPage()}
+          funcion={() => table.previousPage()}
+          icono={<v.iconoflechaizquierda />}
+        />
+
+        <span>{table.getState().pagination.pageIndex + 1}</span>
+        <p className="parrafo">/{table.getPageCount()} </p>
+
+        <Btnpaginacion
+          disabled={!table.getCanNextPage()}
+          funcion={() => table.nextPage()}
+          icono={<v.iconoflechaderecha />}
+        />
+      </section>
+    </Container>
+  );
+};
+
+const Container = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: ${({ theme }) => theme.bgtotalTransparente};
+  border-radius: 0 0 5px 5px;
+  height: 5vh;
+  flex-shrink: 0;
+  padding: 10px 15px;
+
+  box-sizing: border-box;
+
+  .filas-por-pagina {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: ${({ theme }) => theme.textsecundario};
+
+    select {
+      padding: 4px 0px;
+      border: transparent;
+      border-radius: 0;
+      background-color: transparent;
+      color: ${({ theme }) => theme.textsecundario};
+      font-size: 14px;
+
+      &:focus {
+        outline: none;
+        border-color: #007bff;
+      }
+    }
+  }
+
+  .paginacion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    .parrafo {
+      padding: 0;
+      margin: 0;
+    }
+  }
+
+  .info-registros {
+    font-size: 14px;
+    color: ${({ theme }) => theme.textsecundario};
+  }
+`;
