@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import styled, { useTheme } from "styled-components";
 import { AccionTabla } from "../../../index";
 import { v } from "../../../styles/variables";
 import { MdDelete } from "react-icons/md";
@@ -10,6 +10,7 @@ export function ContentAccionesTabla({
   funcionSurtir,
   funcionVer,
 }) {
+  const theme = useTheme();
   return (
     <Container>
       {/* Optional action first: with right alignment, edit/delete/view
@@ -46,7 +47,7 @@ export function ContentAccionesTabla({
           funcion={funcionVer}
           titulo="Ver detalle"
           fontSize="20px"
-          color={v.colorPrincipal}
+          color={theme.color1}
           icono={<FaEye />}
         />
       )}

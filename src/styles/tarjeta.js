@@ -132,7 +132,7 @@ export const tarjeta = css`
     &.devolucion,
     &.salida {
       background-color: ${v.colorBotones}1a;
-      color: ${v.colorPrincipal};
+      color: ${({ theme }) => theme.color1};
     }
     &.entrada {
       background-color: #e7f6ec;

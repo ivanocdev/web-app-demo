@@ -123,7 +123,7 @@ export const tablaBase = css`
     }
     &.devolucion {
       background-color: ${v.colorBotones}1a;
-      color: ${v.colorPrincipal};
+      color: ${({ theme }) => theme.color1};
     }
   }
 `;
