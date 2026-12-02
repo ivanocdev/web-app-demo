@@ -4,7 +4,7 @@ import { BotonCerrar } from "../../moleculas/BotonCerrar";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Spinner } from "../../../index";
 import { Btnsave, PdfUploader } from "../../../index";
-import { v } from "../../../styles/variables";
+import { FaRotateLeft } from "react-icons/fa6";
 import { usePdfReader } from "../../../hooks/usePdfReader";
 import { insertDevolucionWithProducts } from "../../../services/devolucionService";
 import Swal from "sweetalert2";
@@ -135,12 +135,17 @@ export function RegistrarDevolucion({ onClose, setIsExploding }) {
         <div className="sub-contenedor">
           <div className="headers">
             <section>
-              <h1>Procesar Devolución</h1>
+              <h1>Registrar devolución</h1>
             </section>
             <section>
               <BotonCerrar onClick={onClose} />
             </section>
           </div>
+
+          <p className="ayuda">
+            Sube la factura de la devolución. Los productos que aparezcan en
+            ella regresan al inventario como producto en piso.
+          </p>
 
           <div style={{ marginBottom: "20px" }}>
             <PdfUploader
@@ -150,16 +155,14 @@ export function RegistrarDevolucion({ onClose, setIsExploding }) {
             />
           </div>
 
-          <div style={{ display: "flex", gap: "10px", marginTop: "20px" }}>
-            <Btnsave
-              funcion={procesarDevolucion}
-              icono={<v.iconoguardar />}
-              titulo="Procesar Devolución"
-              bgcolor={v.colorBotones}
-              color="#fff"
-              disabled={!pdfData || !pdfData.productos || !pdfFile}
-            />
-          </div>
+          <Btnsave
+            type="button"
+            funcion={procesarDevolucion}
+            icono={<FaRotateLeft />}
+            titulo="Procesar devolución"
+            width="100%"
+            disabled={!pdfData || !pdfData.productos || !pdfFile}
+          />
         </div>
       )}
     </Container>
@@ -193,6 +196,13 @@ const Container = styled.div`
     z-index: 100;
     max-height: 90vh;
     overflow-y: auto;
+
+    .ayuda {
+      margin: -8px 0 16px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: ${({ theme }) => theme.textsecundario};
+    }
 
     .headers {
       display: flex;
