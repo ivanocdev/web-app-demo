@@ -184,7 +184,7 @@ export function RegistrarCajas({
           <form className="formulario" onSubmit={handleSubmit(handlesub)}>
             <section className="form-subcontainer">
               <article>
-                <InputText icono={<v.iconoFlechabajo />}>
+                <InputText>
                   <input
                     className="form__field"
                     type="number"
@@ -197,7 +197,7 @@ export function RegistrarCajas({
               </article>
 
               <article>
-                <InputText icono={<v.iconoFlechabajo />}>
+                <InputText>
                   <input
                     className="form__field"
                     type="date"
@@ -210,7 +210,7 @@ export function RegistrarCajas({
               {(tipoRegistro === "caja" ||
                 (accion === "Editar" && dataSelect?.tipo === "caja")) && (
                 <article>
-                  <InputText icono={<v.iconoFlechabajo />}>
+                  <InputText>
                     <select
                       className="form__field"
                       {...register("rack_id", {
@@ -231,7 +231,7 @@ export function RegistrarCajas({
               )}
 
               <article>
-                <InputText icono={<v.iconoFlechabajo />}>
+                <InputText>
                   <input
                     className="form__field"
                     type="text"

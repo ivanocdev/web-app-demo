@@ -135,7 +135,7 @@ export function RegistrarProductos({
           <form className="formulario" onSubmit={handleSubmit(handlesub)}>
             <section className="form-subcontainer">
               <article>
-                <InputText icono={<v.iconoFlechabajo />}>
+                <InputText>
                   <input
                     className="form__field"
                     type="text"
@@ -150,7 +150,7 @@ export function RegistrarProductos({
               </article>
 
               <article>
-                <InputText icono={<v.iconoFlechabajo />}>
+                <InputText>
                   <input
                     className="form__field"
                     type="text"
@@ -165,7 +165,7 @@ export function RegistrarProductos({
               </article>
 
               <article>
-                <InputText icono={<v.iconoFlechabajo />}>
+                <InputText>
                   <select
                     className="form__field"
                     {...register("marca_id", {

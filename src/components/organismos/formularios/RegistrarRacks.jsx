@@ -154,7 +154,7 @@ export function RegistrarRacks({
           <form className="formulario" onSubmit={handleSubmit(handlesub)}>
             <section className="form-subcontainer">
               <article>
-                <InputText icono={<v.iconoFlechabajo />}>
+                <InputText>
                   <input
                     className="form__field"
                     type="text"
@@ -171,7 +171,7 @@ export function RegistrarRacks({
               </article>
 
               <article>
-                <InputText icono={<v.iconoFlechabajo />}>
+                <InputText>
                   <input
                     className="form__field"
                     type="text"
@@ -186,7 +186,7 @@ export function RegistrarRacks({
               </article>
 
               <article>
-                <InputText icono={<v.iconoFlechabajo />}>
+                <InputText>
                   <input
                     className="form__field"
                     type="number"
@@ -198,7 +198,7 @@ export function RegistrarRacks({
               </article>
 
               <article>
-                <InputText icono={<v.iconoFlechabajo />}>
+                <InputText>
                   <input
                     className="form__field"
                     type="number"

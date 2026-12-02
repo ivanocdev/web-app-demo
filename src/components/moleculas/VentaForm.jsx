@@ -1,5 +1,4 @@
 import { InputText } from "../../index";
-import { v } from "../../styles/variables";
 
 
 export const VentaForm = ({ register, errors, marcas, dataSelect, accion }) => {
@@ -8,7 +7,7 @@ export const VentaForm = ({ register, errors, marcas, dataSelect, accion }) => {
   return (
     <section className="form-subcontainer">
       <article>
-        <InputText icono={<v.iconoFlechabajo />}>
+        <InputText>
           <input
             className="form__field"
             type="text"
@@ -21,7 +20,7 @@ export const VentaForm = ({ register, errors, marcas, dataSelect, accion }) => {
       </article>
 
       <article>
-        <InputText icono={<v.iconoFlechabajo />}>
+        <InputText>
           <select
             className="form__field"
             {...register("marca_id", { valueAsNumber: true, required: true })}
@@ -39,7 +38,7 @@ export const VentaForm = ({ register, errors, marcas, dataSelect, accion }) => {
       </article>
 
       <article>
-        <InputText icono={<v.iconoFlechabajo />}>
+        <InputText>
           <input
             className="form__field"
             type="date"

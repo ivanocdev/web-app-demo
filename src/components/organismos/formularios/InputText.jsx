@@ -3,7 +3,7 @@ import styled from "styled-components";
 export function InputText({ children, icono }) {
   return (
     <Container>
-      <span>{icono}</span>
+      {icono && <span className="icono">{icono}</span>}
 
       <div className="form__group field">{children}</div>
     </Container>

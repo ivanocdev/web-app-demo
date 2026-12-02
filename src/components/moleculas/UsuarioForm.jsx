@@ -1,5 +1,4 @@
 import { InputText } from "../../index";
-import { v } from "../../styles/variables";
 
 
 export const UsuarioForm = ({
@@ -12,7 +11,7 @@ export const UsuarioForm = ({
   return (
     <section className="form-subcontainer">
       <article>
-        <InputText icono={<v.iconoFlechabajo />}>
+        <InputText>
           <input
             className="form__field"
             type="text"
@@ -27,7 +26,7 @@ export const UsuarioForm = ({
         style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px" }}
       >
         <article>
-          <InputText icono={<v.iconoFlechabajo />}>
+          <InputText>
             <input
               className="form__field"
               type="tel"
@@ -39,7 +38,7 @@ export const UsuarioForm = ({
         </article>
 
         <article>
-          <InputText icono={<v.iconoFlechabajo />}>
+          <InputText>
             <input
               className="form__field"
               type="email"
@@ -54,7 +53,7 @@ export const UsuarioForm = ({
       {accion === "Nuevo" && (
         <>
           <article>
-            <InputText icono={<v.iconoFlechabajo />}>
+            <InputText>
               <input
                 className="form__field"
                 type="password"
@@ -75,7 +74,7 @@ export const UsuarioForm = ({
       )}
 
       <article>
-        <InputText icono={<v.iconoFlechabajo />}>
+        <InputText>
           <input
             className="form__field"
             type="text"
@@ -89,7 +88,7 @@ export const UsuarioForm = ({
         style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px" }}
       >
         <article>
-          <InputText icono={<v.iconoFlechabajo />}>
+          <InputText>
             <select
               className="form__field"
               {...register("id_rol", { valueAsNumber: true, required: true })}
@@ -108,7 +107,7 @@ export const UsuarioForm = ({
         </article>
 
         <article>
-          <InputText icono={<v.iconoFlechabajo />}>
+          <InputText>
             <select
               className="form__field"
               {...register("estado")}
