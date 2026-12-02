@@ -128,14 +128,14 @@ export function RegistrarCajas({
   const getTitulo = () => {
     const tipoTexto =
       tipoRegistro === "caja"
-        ? "Caja"
+        ? "caja"
         : tipoRegistro === "suelto"
-        ? "Registro Suelto"
-        : "Registro de Piso";
+        ? "producto suelto"
+        : "producto en piso";
 
     return accion === "Editar"
       ? `Editar ${tipoTexto}`
-      : `Registrar nuevo ${tipoTexto}`;
+      : `Registrar ${tipoTexto}`;
   };
 
   return (
@@ -155,28 +155,28 @@ export function RegistrarCajas({
 
           {accion !== "Editar" && (
             <div className="tipo-selector">
-              <h3>Tipo de registro:</h3>
+              <h3>Tipo de registro</h3>
               <div className="tipo-buttons">
                 <button
                   type="button"
                   className={tipoRegistro === "caja" ? "active" : ""}
                   onClick={() => setTipoRegistro("caja")}
                 >
-                  CAJA
+                  Caja
                 </button>
                 <button
                   type="button"
                   className={tipoRegistro === "suelto" ? "active" : ""}
                   onClick={() => setTipoRegistro("suelto")}
                 >
-                  SUELTO
+                  Suelto
                 </button>
                 <button
                   type="button"
                   className={tipoRegistro === "piso" ? "active" : ""}
                   onClick={() => setTipoRegistro("piso")}
                 >
-                  EN PISO
+                  En piso
                 </button>
               </div>
             </div>
@@ -277,7 +277,7 @@ const Container = styled.div`
     overflow-y: auto;
     position: relative;
     width: 500px;
-    max-width: 85%;
+    max-width: 90%;
     border-radius: 16px;
     background: ${({ theme }) => theme.bgtotal};
     box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.35);
@@ -305,35 +305,44 @@ const Container = styled.div`
       margin-bottom: 20px;
 
       h3 {
-        font-size: 16px;
-        margin-bottom: 10px;
+        margin: 0 0 8px;
+        font-size: 13px;
+        font-weight: 600;
         color: ${({ theme }) => theme.textsecundario};
       }
 
+      /* Same segmented control as "Nueva venta" (PDF / Excel). */
       .tipo-buttons {
-        display: flex;
-        gap: 10px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+        padding: 4px;
+        border-radius: 10px;
+        background: ${({ theme }) => theme.bgtotalFuerte};
+        border: 1px solid ${({ theme }) => theme.color2};
 
         button {
-          flex: 1;
-          padding: 10px 15px;
-          border: 2px solid ${({ theme }) => theme.bgtotalFuerte};
-          background: ${({ theme }) => theme.bgtotal};
-          color: ${({ theme }) => theme.textsecundario};
+          height: 36px;
+          border: 0;
           border-radius: 8px;
+          background: transparent;
+          color: ${({ theme }) => theme.textsecundario};
+          font-size: 14px;
+          font-weight: 600;
           cursor: pointer;
-          transition: all 0.3s ease;
-          font-weight: 500;
+          transition: background-color 0.15s, color 0.15s;
 
           &:hover {
-            border-color: ${v.colorBotones};
-            color: ${v.colorBotones};
+            color: ${({ theme }) => theme.text};
           }
 
           &.active {
-            background: ${v.colorBotones};
-            border-color: ${v.colorBotones};
-            color: white;
+            background: ${({ theme }) => theme.bgtotal};
+            color: ${({ theme }) => theme.text};
+            box-shadow: 0 1px 2px rgba(16, 24, 40, 0.12);
+          }
+          &:focus-visible {
+            outline: 2px solid ${v.colorBotones};
           }
         }
       }
