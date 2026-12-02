@@ -25,6 +25,7 @@ export function TablaProductosVenta({
   ventaId,
   estadoVenta,
   codigoVenta,
+  buscador = "",
 }) {
   // Hooks must run on every render, so we normalize instead of returning early.
   const data = useMemo(() => rawData ?? [], [rawData]);
@@ -160,7 +161,9 @@ export function TablaProductosVenta({
     columns,
     state: {
       columnFilters,
+      globalFilter: buscador,
     },
+    globalFilterFn: "includesString",
     getCoreRowModel: getCoreRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
     getPaginationRowModel: getPaginationRowModel(),

@@ -25,6 +25,7 @@ export function TablaCajas({
   setAccion,
   setdataSelect,
   SetopenRegistro,
+  buscador = "",
 }) {
   const [columnFilters] = useState([]);
   const { dataUsuarios } = useUsuariosStore();
@@ -166,7 +167,9 @@ export function TablaCajas({
     columns,
     state: {
       columnFilters,
+      globalFilter: buscador,
     },
+    globalFilterFn: "includesString",
     getCoreRowModel: getCoreRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
     getPaginationRowModel: getPaginationRowModel(),

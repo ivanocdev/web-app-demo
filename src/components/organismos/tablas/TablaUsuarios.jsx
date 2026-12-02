@@ -27,6 +27,7 @@ export function TablaUsuarios({
   SetopenRegistro,
   setdataSelect,
   setAccion,
+  buscador = "",
 }) {
   const { dataTodosUsuarios, eliminarUsuario } = useUsuariosStore();
   const [columnFilters, setColumnFilters] = useState([]);
@@ -142,7 +143,9 @@ export function TablaUsuarios({
     columnResizeMode: "onChange",
     state: {
       columnFilters,
+      globalFilter: buscador,
     },
+    globalFilterFn: "includesString",
     onColumnFiltersChange: setColumnFilters,
     initialState: {
       pagination: {

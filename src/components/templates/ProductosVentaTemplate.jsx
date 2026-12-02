@@ -19,6 +19,7 @@ export function ProductosVentaTemplate({
   const [openRegistro, SetopenRegistro] = useState(false);
   const [accion, setAccion] = useState("");
   const [dataSelect, setdataSelect] = useState([]);
+  const [buscador, setBuscador] = useState("");
 
   const [responsableActual, setResponsableActual] = useState(null);
   const [ayudantesActuales, setAyudantesActuales] = useState([]);
@@ -105,7 +106,7 @@ export function ProductosVentaTemplate({
       <section className="main">
         <section className="header">
           <div className="toolbar-busqueda">
-            <Buscador />
+            <Buscador setBuscador={setBuscador} />
           </div>
           {estadoVenta !== "Devolucion" && (
             <div className="toolbar-acciones">
@@ -149,6 +150,7 @@ export function ProductosVentaTemplate({
         </section>
 
         <TablaProductosVenta
+          buscador={buscador}
           data={detalleVenta}
           SetopenRegistro={SetopenRegistro}
           setdataSelect={setdataSelect}

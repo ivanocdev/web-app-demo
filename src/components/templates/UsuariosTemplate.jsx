@@ -15,6 +15,7 @@ export function UsuariosTemplate() {
   const [openRegistro, SetopenRegistro] = useState(false);
   const [accion, setAccion] = useState("");
   const [dataSelect, setdataSelect] = useState([]);
+  const [buscador, setBuscador] = useState("");
   const [, setIsExploding] = useState(false);
   const { dataTodosUsuarios } = useUsuariosStore();
 
@@ -40,7 +41,7 @@ export function UsuariosTemplate() {
       <section className="main">
         <section className="header">
           <div className="toolbar-busqueda">
-            <Buscador />
+            <Buscador setBuscador={setBuscador} />
           </div>
 
           <div className="toolbar-acciones">
@@ -54,6 +55,7 @@ export function UsuariosTemplate() {
         </section>
 
         <TablaUsuarios
+          buscador={buscador}
           data={dataTodosUsuarios}
           SetopenRegistro={SetopenRegistro}
           setdataSelect={setdataSelect}

@@ -21,6 +21,7 @@ export function CajasProductoTemplate({
   const [openRegistro, SetopenRegistro] = useState(false);
   const [accion, setAccion] = useState("");
   const [dataSelect, setdataSelect] = useState([]);
+  const [buscador, setBuscador] = useState("");
   const [, setIsExploding] = useState(false);
 
   const { dataUsuarios } = useUsuariosStore();
@@ -58,7 +59,7 @@ export function CajasProductoTemplate({
       <section className="main">
         <section className="header">
           <div className="toolbar-busqueda">
-            <Buscador />
+            <Buscador setBuscador={setBuscador} />
           </div>
           {!esEncargado && (
             <div className="toolbar-acciones">
@@ -72,6 +73,7 @@ export function CajasProductoTemplate({
           )}
         </section>
         <TablaCajas
+          buscador={buscador}
           data={cajas}
           refreshCajas={refreshCajas}
           setAccion={setAccion}
