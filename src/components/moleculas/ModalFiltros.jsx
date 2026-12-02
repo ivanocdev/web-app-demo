@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { BotonCerrar } from "./BotonCerrar";
 import { useState, useEffect } from "react";
 import { supabase } from "../../index";
 import { v } from "../../styles/variables";
@@ -66,7 +67,7 @@ export function ModalFiltros({
       <ModalContent onClick={(e) => e.stopPropagation()}>
         <ModalHeader>
           <h3>Filtros de Búsqueda</h3>
-          <CloseButton onClick={onClose}>×</CloseButton>
+          <BotonCerrar onClick={onClose} />
         </ModalHeader>
 
         <ModalBody>
@@ -142,25 +143,6 @@ const ModalHeader = styled.div`
   }
 `;
 
-const CloseButton = styled.button`
-  background: none;
-  border: none;
-  font-size: 24px;
-  cursor: pointer;
-  color: #6b7280;
-  padding: 0;
-  width: 30px;
-  height: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 6px;
-
-  &:hover {
-    background-color: #f3f4f6;
-    color: #374151;
-  }
-`;
 
 const ModalBody = styled.div`
   padding: 24px;

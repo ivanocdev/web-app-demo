@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import styled from "styled-components";
+import { BotonCerrar } from "./BotonCerrar";
 import { v } from "../../styles/variables";
 import { Btnsave, Spinner } from "../../index";
 import * as XLSX from "xlsx";
@@ -383,7 +384,7 @@ export function ExportarProductosExcel({ onClose }) {
               <h1>Exportar Productos a Excel</h1>
             </section>
             <section>
-              <span onClick={onClose}>×</span>
+              <BotonCerrar onClick={onClose} />
             </section>
           </div>
 
@@ -451,20 +452,23 @@ const Container = styled.div`
   left: 0;
   width: 100%;
   min-height: 100vh;
-  background-color: rgba(10, 9, 9, 0.5);
+  background-color: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 1000;
 
   .sub-contenedor {
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
     position: relative;
     width: 600px;
     max-width: 90%;
-    border-radius: 20px;
+    border-radius: 16px;
     background: ${({ theme }) => theme.bgtotal};
-    box-shadow: -10px 15px 30px rgba(10, 9, 9, 0.4);
-    padding: 20px 30px;
+    box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.35);
+    padding: 20px 24px 24px;
     z-index: 100;
 
     .headers {
@@ -476,8 +480,9 @@ const Container = styled.div`
       padding-bottom: 15px;
 
       h1 {
-        font-size: 20px;
-        font-weight: 500;
+        margin: 0;
+        font-size: 18px;
+        font-weight: 600;
         color: ${({ theme }) => theme.textprincipal};
       }
 

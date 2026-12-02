@@ -1,5 +1,6 @@
 import { useState } from "react";
 import styled from "styled-components";
+import { BotonCerrar } from "../../moleculas/BotonCerrar";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Spinner } from "../../../index";
 import { Btnsave, PdfUploader } from "../../../index";
@@ -137,7 +138,7 @@ export function RegistrarDevolucion({ onClose, setIsExploding }) {
               <h1>Procesar Devolución</h1>
             </section>
             <section>
-              <span onClick={onClose}>x</span>
+              <BotonCerrar onClick={onClose} />
             </section>
           </div>
 
@@ -170,7 +171,8 @@ const Container = styled.div`
   top: 0;
   left: 0;
   position: fixed;
-  background-color: rgba(10, 9, 9, 0.5);
+  background-color: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
   display: flex;
   width: 100%;
   min-height: 100vh;
@@ -182,10 +184,10 @@ const Container = styled.div`
     position: relative;
     width: 600px;
     max-width: 90%;
-    border-radius: 20px;
+    border-radius: 16px;
     background: ${({ theme }) => theme.bgtotal};
-    box-shadow: -10px 15px 30px rgba(10, 9, 9, 0.4);
-    padding: 20px;
+    box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.35);
+    padding: 20px 24px 24px;
     z-index: 100;
     max-height: 90vh;
     overflow-y: auto;
@@ -197,8 +199,9 @@ const Container = styled.div`
       margin-bottom: 20px;
 
       h1 {
-        font-size: 20px;
-        font-weight: 500;
+        margin: 0;
+        font-size: 18px;
+        font-weight: 600;
       }
       span {
         font-size: 20px;

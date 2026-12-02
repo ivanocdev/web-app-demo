@@ -3,6 +3,7 @@ import {
   useState,
 } from "react";
 import styled from "styled-components";
+import { BotonCerrar } from "../../moleculas/BotonCerrar";
 import { v } from "../../../styles/variables";
 import {
   InputText,
@@ -128,7 +129,7 @@ export function RegistrarProductos({
             </section>
 
             <section>
-              <span onClick={onClose}>x</span>
+              <BotonCerrar onClick={onClose} />
             </section>
           </div>
 
@@ -204,7 +205,8 @@ const Container = styled.div`
   top: 0;
   left: 0;
   position: fixed;
-  background-color: rgba(10, 9, 9, 0.5);
+  background-color: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
   display: flex;
   width: 100%;
   min-height: 100vh;
@@ -213,13 +215,15 @@ const Container = styled.div`
   z-index: 1000;
 
   .sub-contenedor {
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
     position: relative;
     width: 500px;
     max-width: 85%;
-    border-radius: 20px;
+    border-radius: 16px;
     background: ${({ theme }) => theme.bgtotal};
-    box-shadow: -10px 15px 30px rgba(10, 9, 9, 0.4);
-    padding: 13px 36px 20px 36px;
+    box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.35);
+    padding: 20px 24px 24px;
     z-index: 100;
 
     .headers {
@@ -229,8 +233,9 @@ const Container = styled.div`
       margin-bottom: 20px;
 
       h1 {
-        font-size: 20px;
-        font-weight: 500;
+        margin: 0;
+        font-size: 18px;
+        font-weight: 600;
       }
       span {
         font-size: 20px;
