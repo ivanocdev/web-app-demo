@@ -12,6 +12,17 @@ export function ContentAccionesTabla({
 }) {
   return (
     <Container>
+      {/* Optional action first: with right alignment, edit/delete/view
+          keep the same position on every row. */}
+      {funcionSurtir && (
+        <AccionTabla
+          funcion={funcionSurtir}
+          titulo="Surtir"
+          fontSize="20px"
+          color={v.verde}
+          icono={<FaTruckFast />}
+        />
+      )}
       {funcionEditar && (
         <AccionTabla
           funcion={funcionEditar}
@@ -28,15 +39,6 @@ export function ContentAccionesTabla({
           fontSize="20px"
           color="#f76e8e"
           icono={<MdDelete />}
-        />
-      )}
-      {funcionSurtir && (
-        <AccionTabla
-          funcion={funcionSurtir}
-          titulo="Surtir"
-          fontSize="20px"
-          color={v.verde}
-          icono={<FaTruckFast />}
         />
       )}
       {funcionVer && (
