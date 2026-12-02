@@ -85,7 +85,9 @@ function App() {
 
 const Container = styled.main`
   display: grid;
-  grid-template-columns: 1fr;
+  /* minmax(0, …) lets wide tables scroll inside their card instead of
+     stretching the whole page sideways. */
+  grid-template-columns: minmax(0, 1fr);
   transition: 0.3s ease-in-out;
 
   .contentSidebar {
@@ -102,7 +104,7 @@ const Container = styled.main`
     padding-top: 70px;
   }
   @media ${Device.tablet} {
-    grid-template-columns: 125px 1fr;
+    grid-template-columns: 125px minmax(0, 1fr);
     height: 100vh;
     .contentSidebar {
       display: initial;

@@ -15,6 +15,7 @@ export function ContentAccionesTabla({
       {funcionEditar && (
         <AccionTabla
           funcion={funcionEditar}
+          titulo="Editar"
           fontSize="18px"
           color="#7d7d7d"
           icono={<v.iconeditarTabla />}
@@ -23,6 +24,7 @@ export function ContentAccionesTabla({
       {funcionEliminar && (
         <AccionTabla
           funcion={funcionEliminar}
+          titulo="Eliminar"
           fontSize="20px"
           color="#f76e8e"
           icono={<MdDelete />}
@@ -31,6 +33,7 @@ export function ContentAccionesTabla({
       {funcionSurtir && (
         <AccionTabla
           funcion={funcionSurtir}
+          titulo="Surtir"
           fontSize="20px"
           color={v.verde}
           icono={<FaTruckFast />}
@@ -39,6 +42,7 @@ export function ContentAccionesTabla({
       {funcionVer && (
         <AccionTabla
           funcion={funcionVer}
+          titulo="Ver detalle"
           fontSize="20px"
           color={v.colorPrincipal}
           icono={<FaEye />}
@@ -50,9 +54,6 @@ export function ContentAccionesTabla({
 
 const Container = styled.div`
   display: flex;
-  justify-content: center;
-  gap: 10px;
-  @media (max-width: 48em) {
-    justify-content: end;
-  }
+  justify-content: flex-end;
+  gap: 2px;
 `;

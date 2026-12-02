@@ -63,11 +63,13 @@ const Container = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: ${({ theme }) => theme.bgtotalTransparente};
-  border-radius: 0 0 5px 5px;
-  height: 5vh;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  background-color: ${({ theme }) => theme.bgtotal};
+  border-top: 1px solid ${({ theme }) => theme.color2};
+  min-height: 56px;
   flex-shrink: 0;
-  padding: 10px 15px;
+  padding: 8px 16px;
 
   box-sizing: border-box;
 

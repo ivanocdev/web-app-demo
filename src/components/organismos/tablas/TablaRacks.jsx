@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { tablaBase } from "../../../styles/tablaBase";
 import {
   ContentAccionesTabla,
   useRacksStore,
@@ -66,22 +67,26 @@ export function TablaRacks({
 
     {
       accessorKey: "nivel",
+      meta: { className: "centro" },
       header: "NIVEL",
       cell: (info) => <span>{info.getValue() || "-"}</span>,
     },
     {
       accessorKey: "lado",
+      meta: { className: "centro" },
       header: "LADO",
       cell: (info) => <span>{info.getValue() || 0}</span>,
     },
     {
       accessorKey: "posicion",
+      meta: { className: "centro" },
       header: "POSICION",
       cell: (info) => <span>{info.getValue() || 0}</span>,
     },
 
     {
       accessorKey: "ocupado",
+      meta: { className: "centro" },
       header: "OCUPADO",
       cell: (info) => {
         const value = info.getValue();
@@ -110,6 +115,7 @@ export function TablaRacks({
     },
     {
       accessorKey: "acciones",
+      meta: { className: "acciones" },
       header: "",
       enableSorting: false,
       cell: (info) => (
@@ -158,215 +164,75 @@ export function TablaRacks({
 
   return (
     <Container>
-      <table className="responsive-table">
-        <thead>
-          {table.getHeaderGroups().map((headerGroup) => (
-            <tr key={headerGroup.id}>
-              {headerGroup.headers.map((header) => (
-                <th key={header.id}>
-                  <div className="header-content">
-                    <span>{header.column.columnDef.header}</span>
-                    {header.column.getCanSort() && (
-                      <span onClick={header.column.getToggleSortingHandler()}>
-                        <span className="flechas">
-                          <FaCaretUp
-                            className={
-                              header.column.getIsSorted() === "asc"
-                                ? "active"
-                                : ""
-                            }
-                            style={{ cursor: "pointer" }}
-                          />
-                          <FaCaretDown
-                            className={
-                              header.column.getIsSorted() === "desc"
-                                ? "active"
-                                : ""
-                            }
-                            style={{ cursor: "pointer" }}
-                          />
+      <div className="tabla-scroll">
+        <table className="responsive-table">
+          <thead>
+            {table.getHeaderGroups().map((headerGroup) => (
+              <tr key={headerGroup.id}>
+                {headerGroup.headers.map((header) => (
+                  <th
+                    key={header.id}
+                    className={header.column.columnDef.meta?.className}
+                  >
+                    <div className="header-content">
+                      <span>{header.column.columnDef.header}</span>
+                      {header.column.getCanSort() && (
+                        <span onClick={header.column.getToggleSortingHandler()}>
+                          <span className="flechas">
+                            <FaCaretUp
+                              className={
+                                header.column.getIsSorted() === "asc"
+                                  ? "active"
+                                  : ""
+                              }
+                              style={{ cursor: "pointer" }}
+                            />
+                            <FaCaretDown
+                              className={
+                                header.column.getIsSorted() === "desc"
+                                  ? "active"
+                                  : ""
+                              }
+                              style={{ cursor: "pointer" }}
+                            />
+                          </span>
                         </span>
-                      </span>
-                    )}
-                  </div>
-                  <div
-                    onMouseDown={header.getResizeHandler()}
-                    onTouchStart={header.getResizeHandler()}
-                    className={`resizer ${
-                      header.column.getIsResizing() ? "isResizing" : ""
-                    }`}
-                  />
-                </th>
-              ))}
-            </tr>
-          ))}
-        </thead>
-        <tbody>
-          {table.getRowModel().rows.map((item) => (
-            <tr key={item.id}>
-              {item.getVisibleCells().map((cell) => (
-                <td key={cell.id}>
-                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+                      )}
+                    </div>
+                    <div
+                      onMouseDown={header.getResizeHandler()}
+                      onTouchStart={header.getResizeHandler()}
+                      className={`resizer ${
+                        header.column.getIsResizing() ? "isResizing" : ""
+                      }`}
+                    />
+                  </th>
+                ))}
+              </tr>
+            ))}
+          </thead>
+          <tbody>
+            {table.getRowModel().rows.map((item) => (
+              <tr key={item.id}>
+                {item.getVisibleCells().map((cell) => (
+                  <td
+                    key={cell.id}
+                    className={cell.column.columnDef.meta?.className}
+                  >
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <Paginacion table={table} />
     </Container>
   );
 }
 
 const Container = styled.div`
-  height: 80vh;
-
-  .responsive-table {
-    width: 100%;
-    border-collapse: collapse;
-    height: 75vh;
-
-    thead {
-      background-color: ${({ theme }) => theme.bgtotalFuerte};
-      display: block;
-      height: 10vh;
-      overflow: hidden;
-      width: 100%;
-
-      th {
-        padding: 0px 15px;
-        text-align: left;
-        border-bottom: 1px solid #ddd;
-        font-weight: bold;
-        color: #414a5a;
-        height: 10vh;
-
-        .header-content {
-          display: flex;
-          align-items: center;
-          justify-content: left;
-          height: 100%;
-
-          .flechas {
-            padding-left: 5px;
-            display: flex;
-            flex-direction: column;
-            font-size: 15px;
-            align-items: center;
-            line-height: 1;
-            color: gray;
-
-            .active {
-              color: black;
-            }
-          }
-        }
-      }
-    }
-
-    tbody {
-      display: block;
-      max-height: 65vh;
-      overflow-y: auto;
-      width: 100%;
-
-      scrollbar-width: none;
-      &::-webkit-scrollbar {
-        display: none;
-      }
-
-      tr {
-        display: table;
-        width: 100%;
-        table-layout: fixed;
-        border-bottom: 1px solid #eaecf0;
-
-        td {
-          padding: 9px 15px;
-          text-align: left;
-          color: ${(props) => props.theme.textsecundario};
-          display: table-cell;
-          vertical-align: middle;
-
-          &:nth-child(1) {
-            width: 10%;
-          }
-          &:nth-child(2) {
-            width: 10%;
-          }
-          &:nth-child(3) {
-            width: 10%;
-          }
-          &:nth-child(4) {
-            width: 10%;
-          }
-          &:nth-child(5) {
-            width: 10%;
-          }
-          &:nth-child(6) {
-            width: 40%;
-          }
-          &:nth-child(7) {
-            width: 10%;
-            text-align: center;
-          }
-        }
-      }
-    }
-
-    thead tr {
-      display: table;
-      width: 100%;
-      table-layout: fixed;
-
-      th {
-        &:nth-child(1) {
-          width: 10%;
-        }
-        &:nth-child(2) {
-          width: 10%;
-        }
-        &:nth-child(3) {
-          width: 10%;
-        }
-        &:nth-child(4) {
-          width: 10%;
-        }
-        &:nth-child(5) {
-          width: 10%;
-        }
-        &:nth-child(6) {
-          width: 40%;
-        }
-        &:nth-child(7) {
-          width: 10%;
-        }
-      }
-    }
-
-    .resizer {
-      position: absolute;
-      right: 0;
-      top: 0;
-      height: 100%;
-      width: 5px;
-      background: rgba(0, 0, 0, 0.5);
-      cursor: col-resize;
-      user-select: none;
-      touch-action: none;
-
-      &.isResizing {
-        background: blue;
-        opacity: 1;
-      }
-
-      @media (hover: hover) {
-        opacity: 0;
-
-        &:hover {
-          opacity: 1;
-        }
-      }
-    }
-  }
+  ${tablaBase}
+  --tabla-min: 760px;
 `;
