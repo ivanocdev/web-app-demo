@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import styled from "styled-components";
+import { FiDownload } from "react-icons/fi";
 import { BotonCerrar } from "../../moleculas/BotonCerrar";
 import { useForm } from "react-hook-form";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -190,36 +191,22 @@ export function RegistrarVenta({
 
           {accion !== "Editar" && (
             <div style={{ marginBottom: "20px" }}>
-              <div
-                style={{ display: "flex", gap: "10px", marginBottom: "15px" }}
-              >
+              <div className="origen" role="tablist" aria-label="Origen del pedido">
                 <button
                   type="button"
+                  role="tab"
+                  aria-selected={uploadType === "pdf"}
+                  className={uploadType === "pdf" ? "activo" : ""}
                   onClick={() => setUploadType("pdf")}
-                  style={{
-                    padding: "8px 16px",
-                    backgroundColor:
-                      uploadType === "pdf" ? v.colorBotones : "#6c757d",
-                    color: "white",
-                    border: "none",
-                    borderRadius: "4px",
-                    cursor: "pointer",
-                  }}
                 >
                   Factura PDF
                 </button>
                 <button
                   type="button"
+                  role="tab"
+                  aria-selected={uploadType === "excel"}
+                  className={uploadType === "excel" ? "activo" : ""}
                   onClick={() => setUploadType("excel")}
-                  style={{
-                    padding: "8px 16px",
-                    backgroundColor:
-                      uploadType === "excel" ? "#217346" : "#6c757d",
-                    color: "white",
-                    border: "none",
-                    borderRadius: "4px",
-                    cursor: "pointer",
-                  }}
                 >
                   Archivo Excel
                 </button>
@@ -249,16 +236,11 @@ export function RegistrarVenta({
               dataSelect={dataSelect}
               accion={accion}
             />
-            <div style={{ display: "flex", gap: "10px", marginTop: "20px" }}>
-              <Btnsave
-                icono={<v.iconoguardar />}
-                titulo="Guardar"
-                bgcolor={v.colorBotones}
-                color="#fff"
-              />
-
-              {uploadType === "excel" && (
+            <div className="acciones-formulario">
+              {uploadType === "excel" && accion !== "Editar" && (
                 <Btnsave
+                  type="button"
+                  variant="secondary"
                   funcion={() => {
                     const link = document.createElement("a");
                     link.href =
@@ -266,12 +248,11 @@ export function RegistrarVenta({
                     link.download = "formato-pedido.xlsx";
                     link.click();
                   }}
-                  bgcolor={v.colorBotones}
-                  titulo="Descargar Formato"
-                  icono={<v.iconoguardar />}
-                  color="#fff"
+                  titulo="Descargar formato"
+                  icono={<FiDownload />}
                 />
               )}
+              <Btnsave icono={<v.iconoguardar />} titulo="Guardar" width="100%" />
             </div>
           </form>
         </div>
@@ -332,6 +313,46 @@ const Container = styled.div`
         border: 1px solid #ddd;
         border-radius: 5px;
         overflow: hidden;
+      }
+    }
+
+    .origen {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      margin-bottom: 14px;
+      border-radius: 10px;
+      background: ${({ theme }) => theme.bgtotalFuerte};
+      border: 1px solid ${({ theme }) => theme.color2};
+
+      button {
+        height: 36px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: ${({ theme }) => theme.textsecundario};
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.15s, color 0.15s;
+      }
+      button.activo {
+        background: ${({ theme }) => theme.bgtotal};
+        color: ${({ theme }) => theme.text};
+        box-shadow: 0 1px 2px rgba(16, 24, 40, 0.12);
+      }
+      button:focus-visible {
+        outline: 2px solid ${v.colorBotones};
+      }
+    }
+
+    .acciones-formulario {
+      display: flex;
+      gap: 10px;
+      margin-top: 24px;
+      > button:last-child {
+        flex: 1;
       }
     }
 
