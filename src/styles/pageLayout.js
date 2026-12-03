@@ -60,9 +60,10 @@ export const pageLayout = css`
     }
   }
 
+  /* La página crece con la tabla y se desplaza completa; antes medía
+     100vh y la tabla tenía su propia barra en pantallas bajas */
   @media ${Device.tablet} {
-    height: 100vh;
-    min-height: 0;
+    min-height: 100vh;
     padding: 24px 24px 24px 0;
   }
 `;
